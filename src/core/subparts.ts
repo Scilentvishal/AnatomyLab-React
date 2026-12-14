@@ -21,7 +21,7 @@ export function subpartsFor(part:AtlasPart):Subpart[]{
 export function sourceReferenceNames(part:AtlasPart){
  const source=index[part.id]?.reference??[]
  const supplemental=part.id==='skin'?['Epidermis','Dermis','Subcutaneous tissue']:part.id==='spleen'?['Splenic capsule','Red pulp','White pulp']:part.tissue==='artery'||part.tissue==='vein'?['Tunica intima','Tunica media','Tunica externa']:/^(femur|tibia|fibula|humerus|radius|ulna)-(left|right)$/.test(part.id)?['Compact bone','Spongy bone','Medullary cavity']:part.tissue==='muscle'?['Skeletal muscle fibers','Tendon']:part.id.startsWith('eye-')?['Retina','Optic nerve']:[]
- return [...new Set([...source,...supplemental])]
+ return [...new Set([...source,...supplemental])].filter(name=>/[a-z]/i.test(name))
 }
 export function anatomyDetail(part:AtlasPart,airways=false,lessonContext=false):Subpart[]{
  const related=lessonContext&&part.id==='spinal-cord'?['spinal-cord','spinal-nerve-roots-left','spinal-nerve-roots-right','sympathetic-trunk-left','sympathetic-trunk-right']:lessonContext&&part.id==='spleen'?['spleen','thymus']:airways?['trachea','bronchi']:part.id==='skull'?['skull','mandible']:part.id==='heart'?['heart','coronary-arteries','cardiac-veins']:part.id==='brain'?['brain','brainstem','cerebellum','cerebrum-deep-structures']:[part.id]
@@ -60,3 +60,13 @@ export function segmentGeometry(mesh:Mesh,range?:TriangleRange[]):BufferGeometry
  return g
 }
 export const segmentationStats={atlasParts:atlasParts.length,segmentedGroups:Object.values(index).filter(x=>x.segments.length).length,subparts:Object.values(index).reduce((n,x)=>n+x.segments.length,0)}
+
+/** Radial teaching separation, in original world units. Original geometry is never mutated. */
+export function explodedOffset(part:Subpart,frame:ModelFrame,amount:number):Point3{
+ const center=part.min.map((v,i)=>(v+part.max[i]!)/2) as Point3
+ const d=center.map((v,i)=>v-frame.center[i]!) as Point3
+ const length=Math.hypot(...d)
+ if(length<1e-6||amount<=0)return [0,0,0]
+ const distance=Math.max(...frame.size)*.48*Math.min(1,amount)
+ return d.map(v=>v/length*distance) as Point3
+}

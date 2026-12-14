@@ -8,9 +8,9 @@ import { frameFromBounds, type ModelFrame } from '../core/framing'
 import type { Point3 } from '../core/types'
 import { useExplorer } from '../core/store'
 import type { ModelKind } from '../modules/syllabus/lessons'
-interface Shape {name:string;pos:Point3;scale:Point3;color:string;type?:'sphere'|'cylinder'|'torus'|'box'|'shell';rotation?:Point3;thickness?:number}
-interface Tube {name:string;points:Point3[];color:string;radius:number}
-interface Diagram {shapes:Shape[];tubes:Tube[]}
+export interface Shape {name:string;pos:Point3;scale:Point3;color:string;type?:'sphere'|'cylinder'|'torus'|'box'|'shell';rotation?:Point3;thickness?:number}
+export interface Tube {name:string;points:Point3[];color:string;radius:number}
+export interface Diagram {shapes:Shape[];tubes:Tube[]}
 const S=(name:string,pos:Point3,scale:Point3,color:string,type:Shape['type']='sphere',rotation:Point3=[0,0,0]):Shape=>({name,pos,scale,color,type,rotation})
 const T=(name:string,points:Point3[],color:string,radius=.045):Tube=>({name,points,color,radius})
 const red='#d95760',blue='#4c8de0',gold='#dec09a',green='#60bca0',nerve='#f5c15d'
@@ -38,13 +38,13 @@ tongue:{shapes:[S('Tongue muscle',[0,0,0],[.95,1.35,.38],'#c97578'),...Array.fro
 vessel:{shapes:[S('Artery',[-.85,0,0],[.45,1.22,.45],red,'cylinder'),S('Vein',[.8,0,0],[.52,1.22,.52],blue,'cylinder'),S('Vessel wall',[-.85,.65,0],[.45,.45,.12],gold,'torus',[Math.PI/2,0,0])],tubes:Array.from({length:6},(_,i)=>T('Capillary',[[-.6,.6-i*.23,.03],[0,.5-i*.2,.25],[.55,.45-i*.22,0]],'#ba82bd',.035))},
 conduction:{shapes:[...heart.shapes.slice(0,4),S('SA node',[-.8,.7,.53],[.12,.12,.1],nerve),S('AV node',[-.1,.12,.53],[.11,.11,.1],nerve)],tubes:[T('AV bundle',[[-.8,.7,.55],[-.18,.15,.56],[0,-.24,.6]],nerve,.045),T('Bundle branches',[[0,-.24,.6],[-.33,-.56,.61],[-.5,-.97,.61]],nerve,.04),T('Bundle branches',[[0,-.24,.6],[.34,-.56,.65],[.55,-1.15,.6]],nerve,.04),T('Purkinje fibers',[[-.5,-.97,.61],[-.85,-.73,.52],[-.96,-.32,.51]],nerve,.035),T('Purkinje fibers',[[.55,-1.15,.6],[.9,-.78,.62],[1,-.35,.5]],nerve,.035)]}
 }
-function Solid({shape,selected,onSelect,onHover,dim=false,planes}:{shape:Shape;selected:string;onSelect:(name:string)=>void;onHover?:((name:string)=>void)|undefined;dim?:boolean;planes?:Plane[]}){
+export function Solid({shape,selected,onSelect,onHover,dim=false,planes}:{shape:Shape;selected:string;onSelect:(name:string)=>void;onHover?:((name:string)=>void)|undefined;dim?:boolean;planes?:Plane[]}){
  const color=shape.name===selected?'#57d9bd':shape.color
  const shell=useMemo(()=>shape.type==='shell'?chamberShell(shape.thickness):null,[shape.type,shape.thickness])
  useEffect(()=>()=>shell?.dispose(),[shell])
  return <mesh position={shape.pos} scale={shape.scale} rotation={shape.rotation??[0,0,0]} raycast={visibleMeshRaycast} onPointerMove={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover?.(shape.name)}} onPointerOut={()=>onHover?.('')} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(shape.name)}}>{shell?<primitive object={shell} attach="geometry"/>:shape.type==='cylinder'?<cylinderGeometry args={[1,1,2,40]}/>:shape.type==='torus'?<torusGeometry args={[1,.29,18,48]}/>:shape.type==='box'?<boxGeometry args={[1,1,1]}/>:<sphereGeometry args={[1,36,24]}/>}<meshStandardMaterial color={color} side={DoubleSide} clippingPlanes={planes??[]} roughness={.48} metalness={.05} transparent={dim} opacity={dim?.24:1} depthWrite={!dim} emissive={shape.name===selected?'#384e43':'#000000'} emissiveIntensity={.28}/></mesh>
 }
-function Path({tube,onSelect,selected,onHover,dim=false,planes}:{tube:Tube;onSelect:(name:string)=>void;selected:string;onHover?:((name:string)=>void)|undefined;dim?:boolean;planes?:Plane[]}){
+export function Path({tube,onSelect,selected,onHover,dim=false,planes}:{tube:Tube;onSelect:(name:string)=>void;selected:string;onHover?:((name:string)=>void)|undefined;dim?:boolean;planes?:Plane[]}){
  const curve=useMemo(()=>new CatmullRomCurve3(tube.points.map(p=>new Vector3(...p))),[tube])
  return <mesh raycast={visibleMeshRaycast} onPointerMove={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover?.(tube.name)}} onPointerOut={()=>onHover?.('')} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(tube.name)}}><tubeGeometry args={[curve,32,tube.radius,12,false]}/><meshStandardMaterial color={tube.name===selected?'#57d9bd':tube.color} side={DoubleSide} clippingPlanes={planes??[]} transparent={dim} opacity={dim?.24:1} depthWrite={!dim} emissive={tube.name===selected?'#384e43':'#000000'} emissiveIntensity={.28}/></mesh>
 }

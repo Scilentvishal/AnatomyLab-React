@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Only standard window and application capabilities; no filesystem, shell or HTTP plugin access.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

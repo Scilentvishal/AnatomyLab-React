@@ -11,7 +11,7 @@ import { clipTriangle,sectionCoordinate,type Section } from '../core/section'
 import type { ModelFrame } from '../core/framing'
 import {indicesForRanges,type TriangleRange} from '../core/subparts'
 import type { Point3 } from '../core/types'
-interface SoftwareSegment {id:string;meshId:string;ranges?:TriangleRange[];color:string}
+interface SoftwareSegment {id:string;meshId:string;ranges?:TriangleRange[];color:string;offset?:Point3}
 interface SoftwareAsset {file:string; names?:string[]; opacity?:number; color?:string;segments?:SoftwareSegment[]}
 interface Triangle {points:[Point3,Point3,Point3];name:string;color:string;alpha:number}
 interface ScreenTriangle {points:[Point3,Point3,Point3];name:string;color:string;alpha:number;depth:number}
@@ -33,9 +33,9 @@ function colorFor(name:string,file:string):string{
 async function collect(scene:Object3D,asset:SoftwareAsset,budget:number):Promise<Triangle[]>{
  await MeshoptSimplifier.ready
  const result:Triangle[]=[];scene.updateMatrixWorld(true)
- const items:{mesh:Mesh;name:string;indices:Uint32Array;color:string}[]=[]
- const collectNode=(node:Mesh,name:string,ranges?:TriangleRange[],color?:string)=>{items.push({mesh:node,name,indices:indicesForRanges(node.geometry,ranges),color:color??asset.color??colorFor(node.name,asset.file)})}
- if(asset.segments){for(const segment of asset.segments){const node=scene.getObjectByName(segment.meshId);if(node instanceof Mesh)collectNode(node,segment.id,segment.ranges,segment.color)}}
+ const items:{mesh:Mesh;name:string;indices:Uint32Array;color:string;offset:Point3}[]=[]
+ const collectNode=(node:Mesh,name:string,ranges?:TriangleRange[],color?:string,offset:Point3=[0,0,0])=>{items.push({mesh:node,name,indices:indicesForRanges(node.geometry,ranges),color:color??asset.color??colorFor(node.name,asset.file),offset})}
+ if(asset.segments){for(const segment of asset.segments){const node=scene.getObjectByName(segment.meshId);if(node instanceof Mesh)collectNode(node,segment.id,segment.ranges,segment.color,segment.offset)}}
  else scene.traverse(node=>{if(node instanceof Mesh&&(!asset.names||asset.names.includes(node.name)))collectNode(node,node.name)})
  const total=items.reduce((n,x)=>n+x.indices.length,0)
  for(const item of items){
@@ -47,7 +47,7 @@ async function collect(scene:Object3D,asset:SoftwareAsset,budget:number):Promise
   for(let i=0;i<attr.count;i++){positions[i*3]=attr.getX(i);positions[i*3+1]=attr.getY(i);positions[i*3+2]=attr.getZ(i)}
   try{const [simplified]=MeshoptSimplifier.simplify(indices,positions,3,target,.08,['Prune']);if(simplified.length>=3)indices=simplified}catch(error){console.warn('Could not simplify mesh',node.name,error)}
  }
- const p=new Vector3(),vertices=new Map<number,Point3>();const get=(i:number):Point3=>{const v=vertices.get(i);if(v)return v;p.fromBufferAttribute(attr,i).applyMatrix4(node.matrixWorld);const result:Point3=[p.x,p.y,p.z];vertices.set(i,result);return result}
+ const p=new Vector3(),vertices=new Map<number,Point3>();const get=(i:number):Point3=>{const v=vertices.get(i);if(v)return v;p.fromBufferAttribute(attr,i).applyMatrix4(node.matrixWorld);const result:Point3=[p.x+item.offset[0],p.y+item.offset[1],p.z+item.offset[2]];vertices.set(i,result);return result}
  for(let i=0;i+2<indices.length;i+=3)result.push({points:[get(indices[i]!),get(indices[i+1]!),get(indices[i+2]!)],name:item.name,color:item.color,alpha:asset.opacity??1})
  }
  return result

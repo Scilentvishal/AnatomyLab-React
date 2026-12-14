@@ -1,11 +1,11 @@
 import {useMemo,useState} from 'react'
-import {MousePointer2,Eye} from 'lucide-react'
+import {MousePointer2,Eye,Layers} from 'lucide-react'
 import {Viewer} from '../components/Viewer'
 import {SoftwareViewer,hasWebGL} from './SoftwareViewer'
 import {SegmentedAtlas,type ColoredSubpart} from './SegmentedAtlas'
 import {SectionControls} from './SectionControls'
 import {StructurePicker,SelectedStudy,type StructureEntry} from './StructurePicker'
-import {anatomyDetail,detailFrame,outsideSlice,revealInSlice,sourceReferenceNames,subpartColor} from '../core/subparts'
+import {anatomyDetail,detailFrame,explodedOffset,outsideSlice,revealInSlice,sourceReferenceNames,subpartColor} from '../core/subparts'
 import { getAtlasPart,type AtlasPart } from '../core/catalog'
 import {structureStudy,subpartStudy} from '../modules/syllabus/subpart-info'
 import type {Section} from '../core/section'
@@ -15,12 +15,12 @@ export function AtlasStudyExplorer({part,airways=false,lessonContext=false}:Prop
  const parts=useMemo(()=>anatomyDetail(part,airways,lessonContext).map((p,i)=>({...p,color:subpartColor(i)})),[part.id,airways,lessonContext])
  const frame=useMemo(()=>detailFrame(parts),[parts])
  const related=useMemo(()=>[...new Set(parts.map(p=>p.meshId))].flatMap(id=>{const p=getAtlasPart(id);return p?sourceReferenceNames(p).map((name,i)=>({id:'ref:'+id+':'+i,name,part:p})):[]}),[parts])
- const [selected,setSelected]=useState(''),[hidden,setHidden]=useState<Set<string>>(new Set()),[isolated,setIsolated]=useState(false),[section,setSection]=useState<Section|null>(null)
+ const [selected,setSelected]=useState(''),[hidden,setHidden]=useState<Set<string>>(new Set()),[isolated,setIsolated]=useState(false),[section,setSection]=useState<Section|null>(null),[explosion,setExplosion]=useState(false)
  const active=parts.find(p=>p.id===selected),reference=related.find(p=>p.id===selected)
  const hiddenEffective=useMemo(()=>new Set(parts.filter(p=>hidden.has(p.id)||isolated&&p.id!==selected).map(p=>p.id)),[parts,hidden,isolated,selected])
  const entries:StructureEntry[]=[...parts.map(p=>({id:p.id,name:p.name,color:p.color,outside:outsideSlice(p,frame,section),approximate:!!p.approximate})),...related.map(r=>({id:r.id,name:r.name,reference:true}))]
  const grouped=useMemo(()=>[...new Set(parts.map(p=>p.system))].map(file=>({file,parts:parts.filter(p=>p.system===file)})),[parts])
- const cameraFrame=isolated&&active?detailFrame([active]):frame
+ const cameraFrame=useMemo(()=>isolated&&active?detailFrame([active]):explosion?{center:frame.center,size:frame.size.map(v=>v+Math.max(...frame.size)*.96) as typeof frame.size}:frame,[isolated,active,explosion,frame])
  const choose=(id:string)=>{
   setSelected(id)
   const item=parts.find(p=>p.id===id)
@@ -32,16 +32,18 @@ export function AtlasStudyExplorer({part,airways=false,lessonContext=false}:Prop
  const displayName=active?.name??reference?.name??(airways?'Trachea & bronchi':part.name)
  const study=active?subpartStudy(active):reference?structureStudy(reference.name,reference.part.tissue,reference.part.id):structureStudy(displayName,part.tissue,part.id)
  const notice=reference?'This structure is a study reference. Its geometry is merged or is not present in the current model, so it cannot be highlighted separately.':active?.approximate?'Surface teaching region: the boundaries are approximate, not a separate anatomical mesh.':active&&hiddenEffective.has(active.id)?'This structure is hidden. Check its box to show it.':active&&outsideSlice(active,frame,section)?'This structure is outside the current section. Click its name to reveal it.':undefined
- const options={entries,selected,hidden:hiddenEffective,onSelect:choose,onToggle:toggle,showAll,...(active?{isolate:()=>{setIsolated(v=>!v);setHidden(previous=>{const next=new Set(previous);next.delete(active.id);return next})},isolated}:{})}
- const tag=isolated?'ISOLATED STRUCTURE':section?'CROSS-SECTION':'SELECTABLE ANATOMY'
+ const options={entries,selected,hidden:hiddenEffective,onSelect:choose,onToggle:toggle,showAll,...(active?{isolate:()=>{setExplosion(false);setIsolated(v=>!v);setHidden(previous=>{const next=new Set(previous);next.delete(active.id);return next})},isolated}:{})}
+ const tag=isolated?'ISOLATED STRUCTURE':explosion?'EXPLODED TEACHING VIEW':section?'CROSS-SECTION':'SELECTABLE ANATOMY'
  return <>
- <div className="identify-strip click-identify" aria-live="polite"><MousePointer2 size={17}/><div><span>{selected?'Selected structure':'Select a structure'}</span><strong>{selected?displayName:'Click the 3D model or a name below'}</strong></div>{active&&<button className="outline-button" onClick={()=>{setIsolated(v=>!v);setHidden(previous=>{const next=new Set(previous);next.delete(active.id);return next})}}>{isolated?'Context':'Isolate'}</button>}{selected&&<button className="outline-button" onClick={()=>{setSelected('');setIsolated(false)}}>Clear</button>}</div>
+ <div className="identify-strip click-identify" aria-live="polite"><MousePointer2 size={17}/><div><span>{selected?'Selected structure':'Select a structure'}</span><strong>{selected?displayName:'Click the 3D model or a name below'}</strong></div>{active&&<button className="outline-button" onClick={()=>{setExplosion(false);setIsolated(v=>!v);setHidden(previous=>{const next=new Set(previous);next.delete(active.id);return next})}}>{isolated?'Context':'Isolate'}</button>}{selected&&<button className="outline-button" onClick={()=>{setSelected('');setIsolated(false)}}>Clear</button>}</div>
  <div className="locate-bar"><label>Find a structure<select aria-label="Find anatomical structure" value={selected} onChange={e=>e.target.value?choose(e.target.value):(setSelected(''),setIsolated(false))}><option value="">All structures</option>{entries.map(e=><option key={e.id} value={e.id}>{e.name}{e.reference?' (reference only)':''}</option>)}</select></label></div>
- <SectionControls section={section} onChange={setSection}/>
+ <div className="atlas-explore-tools"><button className="outline-button" disabled={parts.length<2} aria-pressed={explosion} onClick={()=>{setExplosion(v=>!v);setSection(null);setIsolated(false)}}><Layers size={16}/>{explosion?'Reassemble':'Exploded view'}</button><button className="outline-button" onClick={()=>{setExplosion(false);setIsolated(false);setSection({axis:'z',depth:50})}}>Open front section</button></div>
+ {explosion&&<p className="fine-print">Parts are separated radially for study; positions are not anatomical in this mode.</p>}
+ <SectionControls section={section} onChange={value=>{setExplosion(false);setSection(value)}}/>
  <div className="detail-viewport">
- {hasWebGL()?<Viewer camera={[frame.center[0],frame.center[1],frame.center[2]+Math.max(...frame.size)*3]} target={frame.center} frame={cameraFrame} className="detail-view" overlay={<div className="viewport-tag">{tag}</div>} onReset={()=>setIsolated(false)}>
- {grouped.map(g=><SegmentedAtlas key={g.file} file={g.file} parts={g.parts as ColoredSubpart[]} hidden={hiddenEffective} selected={selected} section={section} sectionFrame={frame} onSelect={choose}/>)}
- </Viewer>:<div className="viewer detail-view"><SoftwareViewer assets={grouped.map(g=>({file:g.file,segments:g.parts.map(p=>({id:p.id,meshId:p.meshId,...(p.ranges?{ranges:p.ranges}:{}),color:p.color}))}))} frame={cameraFrame} sectionFrame={frame} section={section} selectedName={selected} identify hiddenNames={[...hiddenEffective]} onSelect={choose} onReset={()=>setIsolated(false)}/></div>}
+ {hasWebGL()?<Viewer camera={[frame.center[0],frame.center[1],frame.center[2]+Math.max(...frame.size)*3]} target={frame.center} frame={cameraFrame} className="detail-view" overlay={<div className="viewport-tag">{tag}</div>} onReset={()=>{setExplosion(false);setIsolated(false)}}>
+ {grouped.map(g=><SegmentedAtlas key={g.file} file={g.file} parts={g.parts as ColoredSubpart[]} hidden={hiddenEffective} selected={selected} section={section} sectionFrame={frame} explosion={explosion?1:0} onSelect={choose}/>)}
+ </Viewer>:<div className="viewer detail-view atlas-software"><SoftwareViewer assets={grouped.map(g=>({file:g.file,segments:g.parts.map(p=>({id:p.id,meshId:p.meshId,...(p.ranges?{ranges:p.ranges}:{}),color:p.color,...(explosion?{offset:explodedOffset(p,frame,1)}:{})}))}))} frame={cameraFrame} sectionFrame={frame} section={section} selectedName={selected} identify hiddenNames={[...hiddenEffective]} onSelect={choose} onReset={()=>{setExplosion(false);setIsolated(false)}}/><div className="viewport-tag">{tag}</div></div>}
  </div>
  <div className="detail-caption"><span>Click to identify · Drag to rotate · Scroll to zoom</span>{section&&<span><Eye size={13}/> Section active</span>}</div>
  <SelectedStudy name={displayName} study={study} {...(notice?{notice}:{})}/>

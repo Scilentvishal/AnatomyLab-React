@@ -5,3 +5,6 @@ dist/
 src-tauri/target/
 src-tauri/gen/
 desktop/portable/web/
+AnatomyLab_Setup_Win64.exe
+AnatomyLab_*.zip
+__pycache__/
