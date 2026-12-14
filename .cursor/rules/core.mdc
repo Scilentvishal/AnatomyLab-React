@@ -1,0 +1,34 @@
+---
+description: Core Engineering Standards - Foundational architecture, code quality, error handling, and workflow standards.
+globs: 
+alwaysApply: true
+---
+
+# Core Engineering Standards
+
+Foundational architecture, code quality, error handling, and workflow standards.
+
+## Strict Scope Boundary: Only Touch Code Explicitly Requested
+- **Touch ONLY the code the user asks you to touch.**
+- **NEVER** refactor, reformat, or rewrite existing working code that was not requested.
+- If existing code has issues or violates standards, mention recommendations in chat text; **do not modify existing code unless explicitly told by the user**.
+- Always preserve backward compatibility for existing callers.
+
+## Precedence & Pragmatic User Overrides
+- **Rule 0 (Top Priority)**: Explicit user instructions in active chat **always override** repository standards. If the user explicitly asks for an exception, workaround, or specific implementation, follow their instruction.
+- **Rule 1**: Follow standards by default to prevent accidental anti-patterns and performance flaws.
+
+## Progressive Context Loading & Workflow
+1. **Task Classification**: Identify if the task involves Frontend, Backend, Database, Security, or Testing.
+2. **Code Discovery**: Search existing components, hooks, utilities, and API fetchers before implementing new ones.
+3. **Project Context**: Consult [.engineering-standards/PROJECT_CONTEXT.md](.engineering-standards/PROJECT_CONTEXT.md).
+4. **Instruction Modes**:
+   - Minimal: For quick bug fixes; follow standard clean code without excessive file reading.
+   - Standard (Default): Load relevant domain standards for the task.
+   - Strict: For auth/payments/migrations; strictly follow all security, validation, and database rules.
+
+## Canonical Engineering Standards
+- [.engineering-standards/core/ENGINEERING.md](.engineering-standards/core/ENGINEERING.md) — General engineering, clean code, error handling and maintainability principles.
+
+## AI Agent Instructions
+Adhere to the canonical standards above by default when writing or refactoring code within this rule's scope. Only touch files and functions the user explicitly asks you to touch, unless explicitly instructed otherwise by the user.

@@ -1,0 +1,6 @@
+import { ScanLine, RotateCcw } from 'lucide-react'
+import { DEFAULT_SECTION,type Section,type SectionAxis } from '../core/section'
+interface Props {section:Section|null;onChange:(section:Section|null)=>void;insideLabel?:string}
+export function SectionControls({section,onChange,insideLabel='Cross-section'}:Props){
+ return <div className="section-controls"><div className="section-top"><button aria-pressed={!!section} className={section?'active':''} onClick={()=>onChange(section?null:DEFAULT_SECTION)}><ScanLine size={16}/>{insideLabel}</button>{section&&<button className="text-button" onClick={()=>onChange(null)}><RotateCcw size={14}/> Restore surface</button>}</div>{section&&<><div className="section-settings"><label>Cut plane<select value={section.axis} onChange={e=>onChange({...section,axis:e.target.value as SectionAxis})}><option value="z">Front / back</option><option value="x">Side / side</option><option value="y">Top / bottom</option></select></label><label>Slice depth <strong>{Math.round(section.depth)}%</strong><input aria-label="Slice depth" type="range" min="0" max="95" step="5" value={section.depth} onChange={e=>onChange({...section,depth:Number(e.target.value)})}/></label></div><p>Move the plane to remove surface geometry. Only structures included in the model are visible.</p></>}</div>
+}

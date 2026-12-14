@@ -1,0 +1,15 @@
+---
+description: React Framework Profile - React functional component best practices, hooks usage, rendering optimization, and key stability.
+globs: **/*.{tsx,jsx}
+alwaysApply: false
+---
+
+# React Framework Profile
+
+React functional component best practices, hooks usage, rendering optimization, and key stability.
+
+## Canonical Engineering Standards
+- [.engineering-standards/profiles/REACT.md](.engineering-standards/profiles/REACT.md) — React component architecture and state management standards.
+
+## AI Agent Instructions
+Adhere to the canonical standards above by default when writing or refactoring code within this rule's scope. Only touch files and functions the user explicitly asks you to touch, unless explicitly instructed otherwise by the user.

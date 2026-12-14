@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "mode": "standard",
+  "categories": [
+    "core",
+    "frontend",
+    "testing"
+  ],
+  "profiles": [
+    "profile:typescript",
+    "profile:react"
+  ],
+  "adapters": [
+    "generic",
+    "cursor",
+    "claude-code",
+    "copilot"
+  ],
+  "updatePreferences": {
+    "autoBackup": true,
+    "strategy": "three-way"
+  },
+  "customSettings": {}
+}

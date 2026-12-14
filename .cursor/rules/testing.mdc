@@ -1,0 +1,16 @@
+---
+description: Testing Engineering Standards - Testing pyramid, unit, integration, E2E, regression testing, and deterministic test data.
+globs: **/*.{test,spec}.{ts,js,tsx,jsx,py}
+alwaysApply: false
+---
+
+# Testing Engineering Standards
+
+Testing pyramid, unit, integration, E2E, regression testing, and deterministic test data.
+
+## Canonical Engineering Standards
+- [.engineering-standards/testing/TESTING.md](.engineering-standards/testing/TESTING.md) — Testing pyramid proportions, isolation, and determinism.
+- [.engineering-standards/testing/STRATEGIES_AND_REGRESSION.md](.engineering-standards/testing/STRATEGIES_AND_REGRESSION.md) — Regression tests and boundary value analysis.
+
+## AI Agent Instructions
+Adhere to the canonical standards above by default when writing or refactoring code within this rule's scope. Only touch files and functions the user explicitly asks you to touch, unless explicitly instructed otherwise by the user.

@@ -1,0 +1,15 @@
+---
+description: TypeScript Language Profile - Strict type safety, zero any policy, as const object unions, schema inference, and generics.
+globs: **/*.{ts,tsx,d.ts}
+alwaysApply: false
+---
+
+# TypeScript Language Profile
+
+Strict type safety, zero any policy, as const object unions, schema inference, and generics.
+
+## Canonical Engineering Standards
+- [.engineering-standards/profiles/TYPESCRIPT.md](.engineering-standards/profiles/TYPESCRIPT.md) — TypeScript type safety, zero any, as const enums, and schema inference.
+
+## AI Agent Instructions
+Adhere to the canonical standards above by default when writing or refactoring code within this rule's scope. Only touch files and functions the user explicitly asks you to touch, unless explicitly instructed otherwise by the user.

@@ -1,0 +1,20 @@
+---
+description: Frontend Engineering Standards - Reusable UI components, custom hooks, API integration, state management, accessibility, and testing.
+globs: **/*.{tsx,jsx,vue,svelte,ts,js,css,scss}
+alwaysApply: false
+---
+
+# Frontend Engineering Standards
+
+Reusable UI components, custom hooks, API integration, state management, accessibility, and testing.
+
+## Canonical Engineering Standards
+- [.engineering-standards/frontend/FRONTEND.md](.engineering-standards/frontend/FRONTEND.md) — Frontend architecture, accessibility, and performance guidelines.
+- [.engineering-standards/frontend/COMPONENTS.md](.engineering-standards/frontend/COMPONENTS.md) — Reusable component design, props, and composition patterns.
+- [.engineering-standards/frontend/HOOKS.md](.engineering-standards/frontend/HOOKS.md) — Custom hooks, lifecycle management, and effect hygiene.
+- [.engineering-standards/frontend/API_INTEGRATION.md](.engineering-standards/frontend/API_INTEGRATION.md) — API client architecture, request cancellation, and server-state caching.
+- [.engineering-standards/frontend/STATE_MANAGEMENT.md](.engineering-standards/frontend/STATE_MANAGEMENT.md) — URL state, local state, and global store management standards.
+- [.engineering-standards/frontend/TESTING.md](.engineering-standards/frontend/TESTING.md) — Accessible component and custom hook testing standards.
+
+## AI Agent Instructions
+Adhere to the canonical standards above by default when writing or refactoring code within this rule's scope. Only touch files and functions the user explicitly asks you to touch, unless explicitly instructed otherwise by the user.
