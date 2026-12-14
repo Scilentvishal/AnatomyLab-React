@@ -1,6 +1,7 @@
 import type {Point3} from '../../core/types'
 import type {ModelFrame} from '../../core/framing'
 import type {Diagram,Shape,Tube} from '../../features/Schematic'
+import { anatomyScene, isAnatomyModel } from './anatomy'
 import type {LabModel} from './catalog'
 const R='#d6666b', B='#779fc7', C='#71bab9', E='#e5d4b4', Y='#e1b572', P='#c98ba9', N='#785d9b'
 const S=(name:string,pos:Point3,scale:Point3,color:string,type:NonNullable<Shape['type']>='sphere',rotation:Point3=[0,0,0]):Shape=>({name,pos,scale,color,type,rotation})
@@ -20,6 +21,7 @@ function neuron(step:number):Diagram{
  return {shapes,tubes}
 }
 export function makeScene(id:LabModel,step:number):Diagram{
+ if(isAnatomyModel(id))return anatomyScene(id)
  let d=empty()
  switch(id){
  case 'cardiac':return d // Reuses the existing chamber model in the view.
@@ -33,6 +35,7 @@ export function makeScene(id:LabModel,step:number):Diagram{
  case 'joint':{
   const theta=[0,.65,1.2][step]??0
   d.shapes=[bone('upper',0,.87,.72),S('upper',[0,.16,0],[.47,.43,.43],E),S('cartilage',[0,0,.04],[.48,.16,.44],C),bone('lower',Math.sin(theta)*.86,-Math.cos(theta)*.86,.82,theta),S('lower',[Math.sin(theta)*.2,-Math.cos(theta)*.2,0],[.42,.28,.4],E)]
+  d.tubes=[T('ligament',[[.28,.39,.35],[.4,-.05,.44],[Math.sin(theta)*.6+.24,-Math.cos(theta)*.6,.34]],'#c6a789',.06)]
   break
  }
  case 'clot':{

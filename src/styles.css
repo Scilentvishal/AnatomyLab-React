@@ -71,3 +71,24 @@
 .study-source{display:inline-block;margin-top:10px;color:#08776c;font-size:12px;text-decoration:underline}
 .study-notice{margin-bottom:10px;font-size:12px;color:#8a602d;background:#fff4e0;padding:8px;border-radius:5px}
 .detail-caption>span{display:flex;gap:4px;align-items:center}
+
+.anatomy-overview {
+  margin: 12px 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.anatomy-overview > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.anatomy-overview .anatomy-profile {
+  margin: 12px 0 0;
+}
+
+.lab-details .anatomy-overview,
+.lab-details > .anatomy-profile {
+  margin: 0;
+}

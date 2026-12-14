@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest'
 import {atlasParts,getAtlasPart} from './catalog'
 import {anatomyDetail,detailFrame,subpartsFor,sourceReferenceNames,outsideSlice,revealInSlice,indicesForRanges,segmentGeometry} from './subparts'
 import { BoxGeometry,Mesh,MeshBasicMaterial } from 'three'
+import {anatomyProfile} from '../modules/syllabus/study-profiles'
 import {subpartStudy} from '../modules/syllabus/subpart-info'
 describe('selectable anatomical segments',()=>{
  it('provides all 22 skull bones with distinct identifiers, descriptions and non-overlapping ranges',()=>{
@@ -11,6 +12,14 @@ describe('selectable anatomical segments',()=>{
   expect(parts.find(p=>p.name==='Mandible')?.meshId).toBe('mandible')
   expect(new Set(parts.map(p=>p.id)).size).toBe(parts.length)
   expect(subpartStudy(parts.find(p=>p.name==='Frontal bone')!).function).toContain('anterior brain')
+ })
+ it('provides profiles for all skeletal atlas entries and distinguishes skeletal size records',()=>{
+  for(const part of atlasParts.filter(item=>item.system==='skeletal')) {
+   expect(anatomyProfile(part.id)?.landmarks,part.id).toBeTruthy()
+  }
+  expect(anatomyProfile('stapes')?.distinction).toContain('smallest bone')
+  expect(anatomyProfile('femur-left')?.distinction).toContain('longest')
+  expect(anatomyProfile('patella-right')?.distinction).toContain('largest sesamoid')
  })
  it('has valid positive bounds and unique structure ids for every atlas group',()=>{
   for(const parent of atlasParts){const parts=subpartsFor(parent);expect(parts.length).toBeGreaterThan(0);expect(new Set(parts.map(x=>x.id)).size).toBe(parts.length);for(const part of parts){for(let i=0;i<3;i++)expect(part.max[i]!).toBeGreaterThanOrEqual(part.min[i]!);for(const [start,count] of part.ranges??[]){expect(start).toBeGreaterThanOrEqual(0);expect(count).toBeGreaterThan(0)}}}

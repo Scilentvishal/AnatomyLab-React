@@ -6,8 +6,8 @@ import {segmentGeometry,explodedOffset,type Subpart} from '../core/subparts'
 import {sectionCoordinate,sectionNormal,type Section} from '../core/section'
 import type {ModelFrame} from '../core/framing'
 export interface ColoredSubpart extends Subpart {color:string}
-interface Props {file:string;parts:ColoredSubpart[];hidden:ReadonlySet<string>;selected:string;section:Section|null;sectionFrame:ModelFrame;explosion?:number;onSelect:(id:string)=>void}
-export function SegmentedAtlas({file,parts,hidden,selected,section,sectionFrame,explosion=0,onSelect}:Props){
+interface Props {file:string;parts:ColoredSubpart[];hidden:ReadonlySet<string>;selected:string;dimOthers?:boolean;section:Section|null;sectionFrame:ModelFrame;explosion?:number;onSelect:(id:string)=>void}
+export function SegmentedAtlas({file,parts,hidden,selected,dimOthers=false,section,sectionFrame,explosion=0,onSelect}:Props){
  const {scene}=useGLTF('/models/'+file+'.glb',false,true)
  const partsKey=parts.map(p=>p.id).join('|')
  const meshes=useMemo(()=>{
@@ -16,5 +16,5 @@ export function SegmentedAtlas({file,parts,hidden,selected,section,sectionFrame,
  },[scene,partsKey])
  useEffect(()=>()=>meshes.forEach(m=>m.geometry.dispose()),[meshes])
  const planes=useMemo(()=>section?[new Plane(new Vector3(...sectionNormal(section.axis)),sectionCoordinate(sectionFrame,section))]:[],[section,sectionFrame.center.join(','),sectionFrame.size.join(',')])
- return <group>{meshes.map(({part,geometry,matrix})=><mesh key={part.id} name={part.id} geometry={geometry} matrix={explosion?new Matrix4().makeTranslation(...explodedOffset(part,sectionFrame,explosion)).multiply(matrix):matrix} matrixAutoUpdate={false} visible={!hidden.has(part.id)} raycast={visibleMeshRaycast} onClick={e=>{if(hidden.has(part.id))return;e.stopPropagation();onSelect(part.id)}}><meshStandardMaterial color={selected===part.id?'#57d9bd':part.color} emissive={selected===part.id?'#16483d':'#000000'} emissiveIntensity={.4} side={DoubleSide} roughness={.67} metalness={.02} clippingPlanes={planes}/></mesh>)}</group>
+ return <group>{meshes.map(({part,geometry,matrix})=><mesh key={part.id} name={part.id} geometry={geometry} matrix={explosion?new Matrix4().makeTranslation(...explodedOffset(part,sectionFrame,explosion)).multiply(matrix):matrix} matrixAutoUpdate={false} visible={!hidden.has(part.id)} raycast={visibleMeshRaycast} onClick={e=>{if(hidden.has(part.id))return;e.stopPropagation();onSelect(part.id)}}><meshStandardMaterial color={selected===part.id?'#57d9bd':part.color} emissive={selected===part.id?'#16483d':'#000000'} emissiveIntensity={.4} side={DoubleSide} roughness={.67} metalness={.02} transparent={dimOthers&&selected!==part.id} opacity={dimOthers&&selected!==part.id ? .25 : 1} depthWrite={!dimOthers||selected===part.id} clippingPlanes={planes}/></mesh>)}</group>
 }

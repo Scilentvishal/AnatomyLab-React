@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import {Check,Focus,Search} from 'lucide-react'
+import type {StudyProfile} from '../modules/syllabus/study-profiles'
 import type {StructureStudy} from '../modules/syllabus/subpart-info'
 export interface StructureEntry {id:string;name:string;color?:string;reference?:boolean;outside?:boolean;approximate?:boolean}
 interface Props {entries:StructureEntry[];selected:string;hidden:ReadonlySet<string>;onSelect:(id:string)=>void;onToggle:(id:string)=>void;showAll:()=>void;isolate?:()=>void;isolated?:boolean}
@@ -15,6 +16,19 @@ export function StructurePicker({entries,selected,hidden,onSelect,onToggle,showA
  </div>)}{!filtered.length&&<p className="subpart-empty">No matching structures.</p>}</div>
  </section>
 }
+export function ProfileStudy({profile}:{profile:StudyProfile}){
+ return <section className="selected-study anatomy-profile">
+ <h3>{profile.name} study guide</h3>
+ <dl>
+ <div><dt>Special characteristic</dt><dd>{profile.distinction}</dd></div>
+ <div><dt>Location</dt><dd>{profile.location}</dd></div>
+ <div><dt>Landmarks</dt><dd>{profile.landmarks}</dd></div>
+ <div><dt>Connections & function</dt><dd>{profile.connections}</dd></div>
+ </dl>
+ <a className="study-source" href={profile.source} target="_blank" rel="noreferrer">Read the anatomy reference</a>
+ </section>
+}
+
 export function SelectedStudy({name,study,notice}:{name:string;study:StructureStudy;notice?:string}){
  return <section className="selected-study" aria-live="polite"><span className="eyebrow">SELECTED STRUCTURE</span><h3>{name}</h3>{notice&&<p className="study-notice">{notice}</p>}<dl><div><dt>Characteristics</dt><dd>{study.characteristics}</dd></div><div><dt>{study.groupFunction?'Function of this group':'Function'}</dt><dd>{study.function}</dd></div></dl>{study.source&&<a className="study-source" href={study.source} target="_blank" rel="noreferrer">Read about this anatomy in OpenStax</a>}</section>
 }

@@ -60,7 +60,13 @@ function Particles({tube,playing,speed}:{tube:Tube;playing:boolean;speed:number}
 }
 export function diagramParts(kind:ModelKind){return [...new Set([...diagrams[kind].shapes.map(s=>s.name),...diagrams[kind].tubes.map(t=>t.name)])]}
 export function diagramFrame(kind:ModelKind,selected?:string):ModelFrame{
- const diagram=diagrams[kind],shapes=diagram.shapes.filter(s=>!selected||s.name===selected),tubes=diagram.tubes.filter(t=>!selected||t.name===selected),box=new Box3()
+ const diagram = diagrams[kind]
+ return geometryFrame(diagram, selected) ?? geometryFrame(diagram)!
+}
+export function geometryFrame(diagram: Diagram, selected?: string): ModelFrame | undefined {
+ const shapes = diagram.shapes.filter(shape => !selected || shape.name === selected)
+ const tubes = diagram.tubes.filter(tube => !selected || tube.name === selected)
+ const box = new Box3()
  for(const s of shapes){const sx=s.scale[0],sy=s.scale[1],sz=s.scale[2],factor=s.type==='torus'?1.3:1
  // Conservative rotated bounds, keeping slender structures inside the viewport.
  const radius=Math.max(sx,sy,sz)*factor
@@ -70,7 +76,7 @@ export function diagramFrame(kind:ModelKind,selected?:string):ModelFrame{
  box.expandByPoint(new Vector3(s.pos[0]+(bounds[0]??0),s.pos[1]+(bounds[1]??0),s.pos[2]+(bounds[2]??0)))
  }
  for(const t of tubes)for(const p of t.points){box.expandByPoint(new Vector3(p[0]-t.radius,p[1]-t.radius,p[2]-t.radius));box.expandByPoint(new Vector3(p[0]+t.radius,p[1]+t.radius,p[2]+t.radius))}
- if(box.isEmpty())return diagramFrame(kind)
+ if(box.isEmpty())return undefined
  return frameFromBounds(box.min.toArray() as Point3,box.max.toArray() as Point3)
 }
 interface SchematicProps{kind:ModelKind;selected:string;onSelect:(label:string)=>void;onHover?:((label:string)=>void)|undefined;isolated:boolean;playing:boolean;animate:boolean;speed:number;flow:boolean;section?:Section|null;frame?:ModelFrame;identify?:boolean;hiddenNames?:readonly string[]}
