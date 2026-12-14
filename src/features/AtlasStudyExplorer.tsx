@@ -6,21 +6,31 @@ import {SegmentedAtlas,type ColoredSubpart} from './SegmentedAtlas'
 import {SectionControls} from './SectionControls'
 import {StructurePicker,SelectedStudy,ProfileStudy,type StructureEntry} from './StructurePicker'
 import {anatomyDetail,detailFrame,explodedOffset,outsideSlice,revealInSlice,sourceReferenceNames,subpartColor} from '../core/subparts'
-import { getAtlasPart,type AtlasPart } from '../core/catalog'
+import { assetFile,getAtlasPart,type AtlasPart } from '../core/catalog'
 import {structureStudy,subpartStudy} from '../modules/syllabus/subpart-info'
 import {anatomyProfile,skeletonOverview} from '../modules/syllabus/study-profiles'
 import type {Section} from '../core/section'
 
-interface Props {part:AtlasPart;airways?:boolean;lessonContext?:boolean}
-export function AtlasStudyExplorer({part,airways=false,lessonContext=false}:Props){
+interface Props {part:AtlasPart;airways?:boolean;lessonContext?:boolean;initialSelection?:string}
+export function AtlasStudyExplorer({part,airways=false,lessonContext=false,initialSelection=''}:Props){
  const parts=useMemo(()=>anatomyDetail(part,airways,lessonContext).map((p,i)=>({...p,color:subpartColor(i)})),[part.id,airways,lessonContext])
  const frame=useMemo(()=>detailFrame(parts),[parts])
  const related=useMemo(()=>[...new Set(parts.map(p=>p.meshId))].flatMap(id=>{const p=getAtlasPart(id);return p?sourceReferenceNames(p).map((name,i)=>({id:'ref:'+id+':'+i,name,part:p})):[]}),[parts])
- const [selected,setSelected]=useState(''),[hidden,setHidden]=useState<Set<string>>(new Set()),[isolated,setIsolated]=useState(false),[section,setSection]=useState<Section|null>(null),[explosion,setExplosion]=useState(false),[focused,setFocused]=useState(false),[focusRevision,refocus]=useState(0)
+ const [selected,setSelected]=useState(initialSelection),[hidden,setHidden]=useState<Set<string>>(new Set()),[isolated,setIsolated]=useState(false),[section,setSection]=useState<Section|null>(null),[explosion,setExplosion]=useState(false),[focused,setFocused]=useState(!!initialSelection),[focusRevision,refocus]=useState(0)
  const active=parts.find(p=>p.id===selected),reference=related.find(p=>p.id===selected)
  const hiddenEffective=useMemo(()=>new Set(parts.filter(p=>hidden.has(p.id)||isolated&&p.id!==selected).map(p=>p.id)),[parts,hidden,isolated,selected])
  const entries:StructureEntry[]=[...parts.map(p=>({id:p.id,name:p.name,color:p.color,outside:outsideSlice(p,frame,section),approximate:!!p.approximate})),...related.map(r=>({id:r.id,name:r.name,reference:true}))]
- const grouped=useMemo(()=>[...new Set(parts.map(p=>p.system))].map(file=>({file,parts:parts.filter(p=>p.system===file)})),[parts])
+ const grouped=useMemo(()=>{
+  const groups=new Map<string,ColoredSubpart[]>()
+  for(const structure of parts){
+   const parent=getAtlasPart(structure.meshId)
+   const file=parent?assetFile(parent):structure.system
+   const entries=groups.get(file)??[]
+   entries.push(structure)
+   groups.set(file,entries)
+  }
+  return [...groups].map(([file,parts])=>({file,parts}))
+ },[parts])
  const cameraFrame=useMemo(()=>{
   if(active&&(focused||isolated)){
    const target=detailFrame([active])
@@ -51,7 +61,7 @@ export function AtlasStudyExplorer({part,airways=false,lessonContext=false}:Prop
  const regionProfile=anatomyProfile(part.id)
  const selectedProfile=active?anatomyProfile(active.name)??anatomyProfile(active.meshId):reference?anatomyProfile(reference.name):undefined
  const profile=selectedProfile??regionProfile
- const study=active?subpartStudy(active):reference?structureStudy(reference.name,reference.part.tissue,reference.part.id):structureStudy(displayName,part.tissue,part.id)
+ const study=part.description&&(!active||active.meshId===part.id)?{characteristics:part.description,function:profile?.connections??part.description,...(part.source?{source:part.source}:{})}:active?subpartStudy(active):reference?structureStudy(reference.name,reference.part.tissue,reference.part.id):structureStudy(displayName,part.tissue,part.id)
  const notice=reference?'This structure is a study reference. Its geometry is merged or is not present in the current model, so it cannot be highlighted separately.':active?.approximate?'Surface teaching region: the boundaries are approximate, not a separate anatomical mesh.':active&&hiddenEffective.has(active.id)?'This structure is hidden. Check its box to show it.':active&&outsideSlice(active,frame,section)?'This structure is outside the current section. Click its name to reveal it.':undefined
  const options={entries,selected,hidden:hiddenEffective,onSelect:choose,onToggle:toggle,showAll,...(active?{isolate:toggleIsolation,isolated}:{})}
  const tag=isolated?'ISOLATED STRUCTURE':explosion?'EXPLODED TEACHING VIEW':section?'CROSS-SECTION':'SELECTABLE ANATOMY'

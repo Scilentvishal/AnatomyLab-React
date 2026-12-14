@@ -10,7 +10,7 @@ const empty=():Diagram=>({shapes:[],tubes:[]})
 const H=Math.PI/2
 const span=(n:number,fn:(i:number)=>Shape)=>Array.from({length:n},(_,i)=>fn(i))
 const bone=(name:string,x:number,y:number,length:number,rotation=0)=>S(name,[x,y,0],[.31,length,.32],E,'cylinder',[0,0,rotation])
-const particle=(name:string,x:number,y:number,z:number,color=Y)=>S(name,[x,y,z],[.105,.105,.105],color)
+const particle=(name:string,x:number,y:number,z:number,color=Y)=>({...S(name,[x,y,z],[.105,.105,.105],color),motionId:'process-marker'})
 function shift(d:Diagram,x:number):Diagram{return {shapes:d.shapes.map(v=>({...v,pos:[v.pos[0]+x,v.pos[1],v.pos[2]]})),tubes:d.tubes.map(v=>({...v,points:v.points.map(p=>[p[0]+x,p[1],p[2]])}))}}
 function merge(a:Diagram,b:Diagram):Diagram{return {shapes:[...a.shapes,...b.shapes],tubes:[...a.tubes,...b.tubes]}}
 const compare=(a:Diagram,b:Diagram)=>merge(shift(a,-1.75),shift(b,1.75))

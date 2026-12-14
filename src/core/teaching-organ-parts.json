@@ -1,0 +1,1006 @@
+[
+  {
+    "id": "kidney-left",
+    "name": "Left kidney",
+    "group": "urinary",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.062142470851540565,
+      1.0979999899864197,
+      -0.021999999997206032
+    ],
+    "min": [
+      0.03224445506930351,
+      1.039628028869629,
+      -0.04600000008940697
+    ],
+    "max": [
+      0.09204048663377762,
+      1.1563719511032104,
+      0.0020000000949949026
+    ],
+    "description": "Filters blood and regulates water, electrolytes and acid–base balance. Urine drains from the renal pelvis into the ureter.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+    "topic": "kidney-detail"
+  },
+  {
+    "id": "ureter-left",
+    "name": "Left ureter",
+    "group": "urinary",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.031864761374890804,
+      0.9799111485481262,
+      0.00867298524826765
+    ],
+    "min": [
+      0.012332214042544365,
+      0.8616302013397217,
+      -0.02757834456861019
+    ],
+    "max": [
+      0.051397308707237244,
+      1.0981920957565308,
+      0.04492431506514549
+    ],
+    "description": "Its smooth muscle propels urine from the renal pelvis into the urinary bladder.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+    "topic": "bladder-detail"
+  },
+  {
+    "id": "ear-left",
+    "name": "Left ear",
+    "group": "senses",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.08251343294978142,
+      1.567095935344696,
+      0.007233412470668554
+    ],
+    "min": [
+      0.0729999989271164,
+      1.5390000343322754,
+      -0.009000000543892384
+    ],
+    "max": [
+      0.09202686697244644,
+      1.5951918363571167,
+      0.023466825485229492
+    ],
+    "description": "The outer ear collects sound, the middle ear conducts vibrations and the inner ear houses the organs of hearing and balance.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+    "topic": "ear-detail"
+  },
+  {
+    "id": "kidney-right",
+    "name": "Right kidney",
+    "group": "urinary",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.062142470851540565,
+      1.0769999623298645,
+      -0.021999999997206032
+    ],
+    "min": [
+      -0.09204048663377762,
+      1.0186280012130737,
+      -0.04600000008940697
+    ],
+    "max": [
+      -0.03224445506930351,
+      1.1353719234466553,
+      0.0020000000949949026
+    ],
+    "description": "Filters blood and regulates water, electrolytes and acid–base balance. Urine drains from the renal pelvis into the ureter.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+    "topic": "kidney-detail"
+  },
+  {
+    "id": "ureter-right",
+    "name": "Right ureter",
+    "group": "urinary",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.03187957126647234,
+      0.969446986913681,
+      0.008657582104206085
+    ],
+    "min": [
+      -0.051428236067295074,
+      0.8616325259208679,
+      -0.027608875185251236
+    ],
+    "max": [
+      -0.012330906465649605,
+      1.0772614479064941,
+      0.044924039393663406
+    ],
+    "description": "Its smooth muscle propels urine from the renal pelvis into the urinary bladder.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+    "topic": "bladder-detail"
+  },
+  {
+    "id": "ear-right",
+    "name": "Right ear",
+    "group": "senses",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.08251343294978142,
+      1.567095935344696,
+      0.007233412470668554
+    ],
+    "min": [
+      -0.09202686697244644,
+      1.5390000343322754,
+      -0.009000000543892384
+    ],
+    "max": [
+      -0.0729999989271164,
+      1.5951918363571167,
+      0.023466825485229492
+    ],
+    "description": "The outer ear collects sound, the middle ear conducts vibrations and the inner ear houses the organs of hearing and balance.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+    "topic": "ear-detail"
+  },
+  {
+    "id": "urinary-bladder",
+    "name": "Urinary bladder",
+    "group": "urinary",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      0.8700000047683716,
+      0.047999998554587364
+    ],
+    "min": [
+      -0.03700000047683716,
+      0.8289999961853027,
+      0.019999999552965164
+    ],
+    "max": [
+      0.03700000047683716,
+      0.9110000133514404,
+      0.07599999755620956
+    ],
+    "description": "A muscular reservoir that stores urine and empties into the urethra.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-introduction",
+    "topic": "bladder-detail"
+  },
+  {
+    "id": "urethra-ovarian",
+    "name": "Urethra (ovarian anatomy)",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      0.823302149772644,
+      0.06256566382944584
+    ],
+    "min": [
+      -0.003800000064074993,
+      0.803497850894928,
+      0.054364655166864395
+    ],
+    "max": [
+      0.003800000064074993,
+      0.8431064486503601,
+      0.07076667249202728
+    ],
+    "description": "A short channel carrying urine from the bladder to the exterior.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "bladder-detail",
+    "variant": "ovarian"
+  },
+  {
+    "id": "urethra-testicular",
+    "name": "Urethra (testicular anatomy)",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      0.7977607250213623,
+      0.07635704800486565
+    ],
+    "min": [
+      -0.003800000064074993,
+      0.7529282569885254,
+      0.03806836158037186
+    ],
+    "max": [
+      0.003800000064074993,
+      0.8425931930541992,
+      0.11464573442935944
+    ],
+    "description": "Carries urine from the bladder, passing through the prostate and penis.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "testicular-detail",
+    "variant": "testicular"
+  },
+  {
+    "id": "esophagus",
+    "name": "Esophagus",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.014093777630478144,
+      1.3096542954444885,
+      -0.008647273294627666
+    ],
+    "min": [
+      -0.010991587303578854,
+      1.1514997482299805,
+      -0.04386107623577118
+    ],
+    "max": [
+      0.03917914256453514,
+      1.4678088426589966,
+      0.026566529646515846
+    ],
+    "description": "A muscular tube that moves swallowed food to the stomach through coordinated contractions.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "upper-gut"
+  },
+  {
+    "id": "liver",
+    "name": "Liver",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.030954547226428986,
+      1.1609999537467957,
+      0.03100000135600567
+    ],
+    "min": [
+      -0.12820275127887726,
+      1.116260051727295,
+      -0.01599999889731407
+    ],
+    "max": [
+      0.06629365682601929,
+      1.2057398557662964,
+      0.07800000160932541
+    ],
+    "description": "Processes absorbed nutrients, makes bile and carries out hundreds of metabolic functions. It is the largest internal organ.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "biliary-detail"
+  },
+  {
+    "id": "gallbladder",
+    "name": "Gallbladder",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.03200000058859587,
+      1.1190000176429749,
+      0.04900000058114529
+    ],
+    "min": [
+      -0.04512036591768265,
+      1.0966734886169434,
+      0.03700000047683716
+    ],
+    "max": [
+      -0.018879635259509087,
+      1.1413265466690063,
+      0.061000000685453415
+    ],
+    "description": "Stores and concentrates liver bile, then releases it into the biliary tract.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "biliary-detail"
+  },
+  {
+    "id": "bile-ducts",
+    "name": "Bile ducts",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.025892704725265503,
+      1.1033057570457458,
+      0.028932650573551655
+    ],
+    "min": [
+      -0.036851465702056885,
+      1.064009428024292,
+      0.017981035634875298
+    ],
+    "max": [
+      -0.014933943748474121,
+      1.1426020860671997,
+      0.03988426551222801
+    ],
+    "description": "Carry bile from the liver and gallbladder into the duodenum.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "biliary-detail"
+  },
+  {
+    "id": "stomach",
+    "name": "Stomach",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.04780590930022299,
+      1.135104775428772,
+      0.033999999053776264
+    ],
+    "min": [
+      -0.005269154440611601,
+      1.0818915367126465,
+      0.001999998465180397
+    ],
+    "max": [
+      0.10088097304105759,
+      1.1883180141448975,
+      0.06599999964237213
+    ],
+    "description": "Stores and churns food, mixes it with acid and enzymes, and passes chyme into the duodenum.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "upper-gut"
+  },
+  {
+    "id": "pancreas",
+    "name": "Pancreas",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.02204609289765358,
+      1.101003646850586,
+      0.009562128689140081
+    ],
+    "min": [
+      -0.03768153488636017,
+      1.069257378578186,
+      -0.010829138569533825
+    ],
+    "max": [
+      0.08177372068166733,
+      1.1327499151229858,
+      0.029953395947813988
+    ],
+    "description": "Releases digestive enzymes into the duodenum and hormones such as insulin into the blood.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "biliary-detail"
+  },
+  {
+    "id": "duodenum",
+    "name": "Duodenum",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.01910308375954628,
+      1.0770727396011353,
+      0.021803969517350197
+    ],
+    "min": [
+      -0.05889992415904999,
+      1.0352638959884644,
+      -0.004443518817424774
+    ],
+    "max": [
+      0.020693756639957428,
+      1.1188815832138062,
+      0.04805145785212517
+    ],
+    "description": "First segment of the small intestine, receiving chyme, bile and pancreatic secretions.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "upper-gut"
+  },
+  {
+    "id": "small-intestine",
+    "name": "Small intestine",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.0012307800352573395,
+      0.9826150834560394,
+      0.03789582580793649
+    ],
+    "min": [
+      -0.0745990052819252,
+      0.8937596678733826,
+      0.0029135888908058405
+    ],
+    "max": [
+      0.07706056535243988,
+      1.0714704990386963,
+      0.07287806272506714
+    ],
+    "description": "Its folds and villi provide surface area for digestion and nutrient absorption.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "intestines-detail"
+  },
+  {
+    "id": "colon",
+    "name": "Colon",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.0008007660508155823,
+      0.9953226447105408,
+      0.040717809461057186
+    ],
+    "min": [
+      -0.10706782341003418,
+      0.8978255987167358,
+      -0.01888292469084263
+    ],
+    "max": [
+      0.10546629130840302,
+      1.0928196907043457,
+      0.100318543612957
+    ],
+    "description": "Absorbs water and electrolytes and propels intestinal contents toward the rectum.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "intestines-detail"
+  },
+  {
+    "id": "appendix",
+    "name": "Vermiform appendix",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.07254198007285595,
+      0.8998278975486755,
+      0.009170985547825694
+    ],
+    "min": [
+      -0.08596312999725342,
+      0.8826072216033936,
+      -0.005817983765155077
+    ],
+    "max": [
+      -0.05912083014845848,
+      0.9170485734939575,
+      0.024159954860806465
+    ],
+    "description": "A narrow, blind-ended tube attached to the cecum, containing lymphoid tissue.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "intestines-detail"
+  },
+  {
+    "id": "rectum",
+    "name": "Rectum",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.004604779649525881,
+      0.8731708526611328,
+      0.00020545348525047302
+    ],
+    "min": [
+      -0.014934456907212734,
+      0.8189435601234436,
+      -0.029036743566393852
+    ],
+    "max": [
+      0.024144016206264496,
+      0.927398145198822,
+      0.0294476505368948
+    ],
+    "description": "Terminal storage segment of the large intestine before the anal canal.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "intestines-detail"
+  },
+  {
+    "id": "tongue",
+    "name": "Tongue",
+    "group": "senses",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      1.534000039100647,
+      0.05799999926239252
+    ],
+    "min": [
+      -0.023000000044703484,
+      1.5210000276565552,
+      0.023999998345971107
+    ],
+    "max": [
+      0.023000000044703484,
+      1.5470000505447388,
+      0.09200000017881393
+    ],
+    "description": "A muscular organ that manipulates food, contributes to speech and contains structures involved in taste.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+    "topic": "tongue-detail"
+  },
+  {
+    "id": "nasal-cavity",
+    "name": "Nasal cavity",
+    "group": "senses",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      1.5730000138282776,
+      0.0560000017285347
+    ],
+    "min": [
+      -0.015000000596046448,
+      1.5479999780654907,
+      0.026000000536441803
+    ],
+    "max": [
+      0.015000000596046448,
+      1.5980000495910645,
+      0.0860000029206276
+    ],
+    "description": "Warms, humidifies and filters inspired air. The upper part contains olfactory receptors.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+    "topic": "nose-detail"
+  },
+  {
+    "id": "salivary-glands",
+    "name": "Major salivary glands",
+    "group": "digestive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      1.528499960899353,
+      0.03649999899789691
+    ],
+    "min": [
+      -0.058000002056360245,
+      1.496999979019165,
+      -0.0029999995604157448
+    ],
+    "max": [
+      0.058000002056360245,
+      1.559999942779541,
+      0.07599999755620956
+    ],
+    "description": "The parotid, submandibular and sublingual glands secrete saliva into the mouth.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
+    "topic": "salivary-detail"
+  },
+  {
+    "id": "lymph-nodes",
+    "name": "Lymph node groups",
+    "group": "lymph",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      1.1554999649524689,
+      0.03349999897181988
+    ],
+    "min": [
+      -0.11100000143051147,
+      0.824999988079071,
+      0.017999999225139618
+    ],
+    "max": [
+      0.11100000143051147,
+      1.4859999418258667,
+      0.04899999871850014
+    ],
+    "description": "Clusters shown in the neck, armpits and groin filter lymph and support immune responses.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems",
+    "topic": "node-detail"
+  },
+  {
+    "id": "uterus",
+    "name": "Uterus",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      0.8845400810241699,
+      0.016000000410713255
+    ],
+    "min": [
+      -0.03099999949336052,
+      0.8440801501274109,
+      -0.002999999327585101
+    ],
+    "max": [
+      0.03099999949336052,
+      0.925000011920929,
+      0.03500000014901161
+    ],
+    "description": "A muscular pelvic organ whose lining supports implantation and whose wall expands during pregnancy.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "ovarian-detail",
+    "variant": "ovarian"
+  },
+  {
+    "id": "vagina",
+    "name": "Vagina",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      0.8255329728126526,
+      0.030299043282866478
+    ],
+    "min": [
+      -0.012000000104308128,
+      0.7967941164970398,
+      0.00878610834479332
+    ],
+    "max": [
+      0.012000000104308128,
+      0.8542718291282654,
+      0.051811978220939636
+    ],
+    "description": "A muscular canal extending from the cervix to the vestibule.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "ovarian-detail",
+    "variant": "ovarian"
+  },
+  {
+    "id": "prostate",
+    "name": "Prostate",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      0.8240000009536743,
+      0.039000000804662704
+    ],
+    "min": [
+      -0.020999999716877937,
+      0.8090000152587891,
+      0.02199999988079071
+    ],
+    "max": [
+      0.020999999716877937,
+      0.8389999866485596,
+      0.0560000017285347
+    ],
+    "description": "A gland below the bladder that surrounds the proximal urethra and adds secretions to semen.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "testicular-detail",
+    "variant": "testicular"
+  },
+  {
+    "id": "seminal-vesicles",
+    "name": "Seminal vesicles",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0,
+      0.8510000109672546,
+      0.00799999973969534
+    ],
+    "min": [
+      -0.035913944244384766,
+      0.8320639729499817,
+      -0.000999999581836164
+    ],
+    "max": [
+      0.035913944244384766,
+      0.8699360489845276,
+      0.016999999061226845
+    ],
+    "description": "Paired glands behind the bladder that contribute fluid to semen.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "testicular-detail",
+    "variant": "testicular"
+  },
+  {
+    "id": "ovary-left",
+    "name": "Left ovary",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.04800000041723251,
+      0.9020000100135803,
+      0.012000000104308128
+    ],
+    "min": [
+      0.03500000014901161,
+      0.8930000066757202,
+      0.0030000004917383194
+    ],
+    "max": [
+      0.061000000685453415,
+      0.9110000133514404,
+      0.020999999716877937
+    ],
+    "description": "Contains follicles and produces reproductive hormones.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "ovarian-detail",
+    "variant": "ovarian"
+  },
+  {
+    "id": "uterine-tube-left",
+    "name": "Left uterine tube",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.038581966422498226,
+      0.9169847071170807,
+      0.014477243646979332
+    ],
+    "min": [
+      0.019566906616091728,
+      0.9069993495941162,
+      0.00918525829911232
+    ],
+    "max": [
+      0.057597026228904724,
+      0.9269700646400452,
+      0.019769228994846344
+    ],
+    "description": "Helps convey the oocyte or early embryo toward the uterus.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "ovarian-detail",
+    "variant": "ovarian"
+  },
+  {
+    "id": "epididymis-left",
+    "name": "Left epididymis",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.021277991589158773,
+      0.7693383693695068,
+      0.055970219895243645
+    ],
+    "min": [
+      0.009420535527169704,
+      0.7496005296707153,
+      0.047833699733018875
+    ],
+    "max": [
+      0.03313544765114784,
+      0.7890762090682983,
+      0.06410674005746841
+    ],
+    "description": "A coiled duct where sperm mature and are stored.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "testicular-detail",
+    "variant": "testicular"
+  },
+  {
+    "id": "testis-left",
+    "name": "Left testis",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.01800000062212348,
+      0.7660000026226044,
+      0.06000000052154064
+    ],
+    "min": [
+      0.003999999724328518,
+      0.7450000047683716,
+      0.04600000008940697
+    ],
+    "max": [
+      0.03200000151991844,
+      0.7870000004768372,
+      0.07400000095367432
+    ],
+    "description": "Produces sperm within seminiferous tubules and testosterone in interstitial cells.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "testicular-detail",
+    "variant": "testicular"
+  },
+  {
+    "id": "ductus-deferens-left",
+    "name": "Left ductus deferens",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      0.025753316702321172,
+      0.8238987922668457,
+      0.04200597573071718
+    ],
+    "min": [
+      0.00447927275672555,
+      0.7770796418190002,
+      0.010650845244526863
+    ],
+    "max": [
+      0.047027360647916794,
+      0.8707179427146912,
+      0.0733611062169075
+    ],
+    "description": "A muscular duct carrying sperm from the epididymis toward an ejaculatory duct.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "testicular-detail",
+    "variant": "testicular"
+  },
+  {
+    "id": "ovary-right",
+    "name": "Right ovary",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.04800000041723251,
+      0.9020000100135803,
+      0.012000000104308128
+    ],
+    "min": [
+      -0.061000000685453415,
+      0.8930000066757202,
+      0.0030000004917383194
+    ],
+    "max": [
+      -0.03500000014901161,
+      0.9110000133514404,
+      0.020999999716877937
+    ],
+    "description": "Contains follicles and produces reproductive hormones.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "ovarian-detail",
+    "variant": "ovarian"
+  },
+  {
+    "id": "uterine-tube-right",
+    "name": "Right uterine tube",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.038581966422498226,
+      0.9169847071170807,
+      0.014477243646979332
+    ],
+    "min": [
+      -0.057597026228904724,
+      0.9069993495941162,
+      0.00918525829911232
+    ],
+    "max": [
+      -0.019566906616091728,
+      0.9269700646400452,
+      0.019769228994846344
+    ],
+    "description": "Helps convey the oocyte or early embryo toward the uterus.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "ovarian-detail",
+    "variant": "ovarian"
+  },
+  {
+    "id": "epididymis-right",
+    "name": "Right epididymis",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.021277991589158773,
+      0.7693383693695068,
+      0.055970219895243645
+    ],
+    "min": [
+      -0.03313544765114784,
+      0.7496005296707153,
+      0.047833699733018875
+    ],
+    "max": [
+      -0.009420535527169704,
+      0.7890762090682983,
+      0.06410674005746841
+    ],
+    "description": "A coiled duct where sperm mature and are stored.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "testicular-detail",
+    "variant": "testicular"
+  },
+  {
+    "id": "testis-right",
+    "name": "Right testis",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.01800000062212348,
+      0.7660000026226044,
+      0.06000000052154064
+    ],
+    "min": [
+      -0.03200000151991844,
+      0.7450000047683716,
+      0.04600000008940697
+    ],
+    "max": [
+      -0.003999999724328518,
+      0.7870000004768372,
+      0.07400000095367432
+    ],
+    "description": "Produces sperm within seminiferous tubules and testosterone in interstitial cells.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "testicular-detail",
+    "variant": "testicular"
+  },
+  {
+    "id": "ductus-deferens-right",
+    "name": "Right ductus deferens",
+    "group": "reproductive",
+    "system": "other",
+    "asset": "teaching-organs",
+    "tissue": "organ",
+    "center": [
+      -0.025753316702321172,
+      0.8238987922668457,
+      0.04200597573071718
+    ],
+    "min": [
+      -0.047027360647916794,
+      0.7770796418190002,
+      0.010650845244526863
+    ],
+    "max": [
+      -0.00447927275672555,
+      0.8707179427146912,
+      0.0733611062169075
+    ],
+    "description": "A muscular duct carrying sperm from the epididymis toward an ejaculatory duct.",
+    "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-introduction",
+    "topic": "testicular-detail",
+    "variant": "testicular"
+  }
+]

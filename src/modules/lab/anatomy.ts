@@ -1,3 +1,4 @@
+import {getAtlasPart,teachingOrgans} from '../../core/catalog'
 import type { Point3 } from '../../core/types'
 import type { Diagram, Shape, Tube } from '../../features/Schematic'
 import type { LabTopic } from './catalog'
@@ -93,6 +94,36 @@ const models = {
       path(.095,...Array.from({length:41},(_,i):Point3=>[.78+(.58-i*.012)*Math.cos(i*.28),-.37+(.58-i*.012)*Math.sin(i*.28),.21+i*.009]))),
     part('Semicircular canals', 'These three canals sense head rotation in different planes.', blue,
       solid([.66,.68,-.13],[.46,.65,.22],'torus'),solid([.94,.72,-.11],[.46,.61,.23],'torus',[0,1,0]),solid([.79,.69,-.11],[.5,.46,.23],'torus',[1.1,0,0])),
+  ]),
+  'nose-detail': anatomy('Nasal cavity & smell', 'Follow air through the nasal cavity and locate the olfactory region.', 14, ['nasal-cavity'], [
+    part('Nasal cavity', 'The mucosa warms and humidifies inhaled air and traps many particles.', rose,
+      solid([0,-.07,-.28],[1.29,.79,.44],'shell')),
+    part('Nasal conchae', 'Curved shelves increase mucosal surface area and direct air through the passages.', ivory,
+      ...repeat(3,i=>path(.10,[-.8,.2-i*.29,.13],[-.21,.28-i*.29,.25],[.61,.12-i*.29,.16]))),
+    part('Olfactory epithelium', 'Receptors near the roof of the nasal cavity detect odor molecules.', teal,
+      path(.075,[-.39,.6,.04],[.21,.63,.06],[.61,.44,.07])),
+    part('Olfactory bulb', 'Receives signals from olfactory receptor neurons above the nasal cavity.', violet,
+      solid([.16,.89,-.04],[.43,.17,.22])),
+  ]),
+  'tongue-detail': anatomy('Tongue & taste', 'Inspect the muscular tongue and an enlarged teaching view of its taste structures.', 14, ['tongue'], [
+    part('Tongue musculature', 'Intrinsic muscles change tongue shape. Extrinsic muscles move the tongue during speaking and swallowing.', rose,
+      solid([0,-.13,-.19],[.8,1.23,.43])),
+    part('Papillae', 'Surface projections help handle food. Some types contain taste buds.', amber,
+      ...repeat(16,i=>solid([.51*Math.sin(i*2.4),.91*Math.cos(i*2.4),.23],[.085,.086,.065]))),
+    part('Taste bud', 'Taste receptor cells respond to dissolved chemicals. The bud shown here is enlarged.', teal,
+      solid([1.12,.35,.18],[.19,.31,.19])),
+    part('Sensory fibers', 'Sensory nerves carry taste signals from the mouth toward the brainstem.', violet,
+      path(.047,[1.12,.2,.24],[1.01,-.24,.19],[.51,-.61,.07])),
+  ]),
+  'salivary-detail': anatomy('Major salivary glands', 'Locate the three pairs of major salivary glands relative to the lower jaw.', 23, ['salivary-glands'], [
+    part('Mandible', 'The lower jaw provides a landmark for the salivary glands.', ivory,
+      path(.13,[-1.26,.48,-.16],[-1.01,-.56,-.02],[0,-.91,.39],[1.01,-.56,-.02],[1.26,.48,-.16])),
+    part('Parotid glands', 'The large glands near the ears deliver saliva to the cheek through parotid ducts.', rose,
+      solid([-1,.36,.02],[.3,.47,.27]),solid([1,.36,.02],[.3,.47,.27])),
+    part('Submandibular glands', 'Glands beneath the jaw contribute much of the saliva present at rest.', amber,
+      solid([-.62,-.63,.07],[.28,.18,.24]),solid([.62,-.63,.07],[.28,.18,.24])),
+    part('Sublingual glands', 'These glands lie under the tongue and drain through several small ducts.', teal,
+      solid([-.28,-.38,.52],[.22,.12,.22]),solid([.28,-.38,.52],[.22,.12,.22])),
   ]),
   'upper-gut': anatomy('Esophagus & stomach', 'Follow swallowed food into the stomach and through the pylorus.', 23, [], [
     part('Esophagus', 'Peristaltic muscle contractions propel a swallowed bolus toward the stomach.', violet, path(.17,[-.59,1.61,0],[-.54,.99,0],[-.43,.49,.1])),
@@ -191,6 +222,8 @@ const models = {
     part('Endometrium', 'The inner lining changes during the menstrual cycle and supports implantation.', amber,
       path(.085,[-.45,.39,.21],[0,-.19,.28],[.45,.39,.21],[-.45,.39,.21])),
     part('Cervix', 'The cervix is the lower part of the uterus and opens into the vagina.', teal, path(.17,[0,-.29,.04],[0,-.86,.04])),
+    part('Vagina', 'The vagina extends from the cervix to the external opening and forms part of the birth canal.', violet,
+      path(.20,[0,-.84,.04],[0,-1.18,.12],[0,-1.48,.21])),
   ]),
   'testicular-detail': anatomy('Testes & sperm ducts', 'Trace sperm production, maturation and transport in a schematic view.', 27, [], [
     part('Testis', 'The testis contains sperm-producing tubules and testosterone-producing cells.', rose, solid([-.67,-.56,-.16],[.54,.69,.46],'shell')),
@@ -199,7 +232,13 @@ const models = {
     part('Epididymis', 'Sperm mature and are stored along this coiled duct on the testis.', violet, path(.109,[-.79,.13,.14],[-.21,.01,.14],[-.14,-.48,.14],[-.22,-1.03,.14])),
     part('Ductus deferens', 'This muscular duct transports sperm from the epididymis toward the ejaculatory duct.', teal,
       path(.081,[-.22,-1.03,.14],[.12,-.65,.2],[.01,.61,.15],[.54,1.18,.07],[1.01,.64,.07])),
+    part('Seminal vesicle', 'This gland contributes fluid to semen. Its duct joins the ductus deferens.', rose,
+      solid([1.11,.79,-.1],[.26,.34,.21],'sphere',[0,0,-.28])),
     part('Ejaculatory duct', 'The ejaculatory duct opens into the prostatic urethra.', blue, path(.064,[1.01,.64,.07],[.8,.39,.12],[.91,.19,.13])),
+    part('Prostate', 'The prostate surrounds the proximal urethra and contributes fluid to semen.', amber,
+      solid([.91,.12,-.1],[.29,.22,.26],'shell')),
+    part('Urethra', 'The urethra carries urine and provides the final passage for semen.', ivory,
+      path(.07,[.91,.46,.15],[.91,.19,.16],[.89,-.25,.16],[1.09,-.57,.14])),
   ]),
   'skin-detail': anatomy('Skin layers', 'Peel through the skin layers and inspect a hair follicle and sweat gland.', 5, ['skin'], [
     part('Epidermis', 'The outer epithelial layer forms the main barrier to water loss and external exposure.', amber, solid([0,.78,0],[3.16,.29,1.33],'box')),
@@ -248,11 +287,12 @@ const references: Record<number, string> = {
 export const anatomyModels = Object.keys(models) as AnatomyModel[]
 export const anatomyTopics: LabTopic[] = anatomyModels.map(id => {
   const { title, summary, chapter, atlasIds, structures } = models[id]
+  const atlasId=atlasIds[0]??teachingOrgans.find(part=>part.topic===id)?.id
   const target = (structures.length + title.length) % structures.length
   const answer = structures[target]!
   return {
     id, title, summary, category: 'Anatomy',
-    ...(atlasIds[0] ? { atlasId: atlasIds[0] } : {}),
+    ...(atlasId ? { atlasId } : {}),
     source: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/' + references[chapter],
     parts: structures.map(({ name, description, color }) => ({ id: name, name, description, color })),
     steps: structures.map(({ name, description }) => ({ name, detail: description })),
@@ -266,7 +306,8 @@ export const anatomyTopics: LabTopic[] = anatomyModels.map(id => {
 })
 
 export function anatomyTopicForAtlas(atlasId: string): AnatomyModel | undefined {
-  return anatomyModels.find(id => models[id].atlasIds.includes(atlasId))
+  const topic=getAtlasPart(atlasId)?.topic
+  return topic&&isAnatomyModel(topic)?topic:anatomyModels.find(id=>models[id].atlasIds.includes(atlasId))
 }
 
 export function isAnatomyModel(id: string): id is AnatomyModel {

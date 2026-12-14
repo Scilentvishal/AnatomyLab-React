@@ -1,3 +1,4 @@
+import type {ThreeEvent} from '@react-three/fiber'
 import { visibleMeshRaycast } from '../core/picking'
 import { useFrame,useThree } from '@react-three/fiber'
 import { useEffect,useMemo,useRef } from 'react'
@@ -8,7 +9,7 @@ import { frameFromBounds, type ModelFrame } from '../core/framing'
 import type { Point3 } from '../core/types'
 import { useExplorer } from '../core/store'
 import type { ModelKind } from '../modules/syllabus/lessons'
-export interface Shape {name:string;pos:Point3;scale:Point3;color:string;type?:'sphere'|'cylinder'|'torus'|'box'|'shell';rotation?:Point3;thickness?:number}
+export interface Shape {name:string;motionId?:string;pos:Point3;scale:Point3;color:string;type?:'sphere'|'cylinder'|'torus'|'box'|'shell';rotation?:Point3;thickness?:number}
 export interface Tube {name:string;points:Point3[];color:string;radius:number}
 export interface Diagram {shapes:Shape[];tubes:Tube[]}
 const S=(name:string,pos:Point3,scale:Point3,color:string,type:Shape['type']='sphere',rotation:Point3=[0,0,0]):Shape=>({name,pos,scale,color,type,rotation})
@@ -42,11 +43,12 @@ export function Solid({shape,selected,onSelect,onHover,dim=false,planes}:{shape:
  const color=shape.name===selected?'#57d9bd':shape.color
  const shell=useMemo(()=>shape.type==='shell'?chamberShell(shape.thickness):null,[shape.type,shape.thickness])
  useEffect(()=>()=>shell?.dispose(),[shell])
- return <mesh position={shape.pos} scale={shape.scale} rotation={shape.rotation??[0,0,0]} raycast={visibleMeshRaycast} onPointerMove={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover?.(shape.name)}} onPointerOut={()=>onHover?.('')} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(shape.name)}}>{shell?<primitive object={shell} attach="geometry"/>:shape.type==='cylinder'?<cylinderGeometry args={[1,1,2,40]}/>:shape.type==='torus'?<torusGeometry args={[1,.29,18,48]}/>:shape.type==='box'?<boxGeometry args={[1,1,1]}/>:<sphereGeometry args={[1,36,24]}/>}<meshStandardMaterial color={color} side={DoubleSide} clippingPlanes={planes??[]} roughness={.48} metalness={.05} transparent={dim} opacity={dim?.24:1} depthWrite={!dim} emissive={shape.name===selected?'#384e43':'#000000'} emissiveIntensity={.28}/></mesh>
+ return <mesh position={shape.pos} scale={shape.scale} rotation={shape.rotation??[0,0,0]} raycast={visibleMeshRaycast} {...(onHover ? {onPointerMove:(e:ThreeEvent<PointerEvent>)=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover(shape.name)},onPointerOut:()=>onHover('')} : {})} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(shape.name)}}>{shell?<primitive object={shell} attach="geometry"/>:shape.type==='cylinder'?<cylinderGeometry args={[1,1,2,40]}/>:shape.type==='torus'?<torusGeometry args={[1,.29,18,48]}/>:shape.type==='box'?<boxGeometry args={[1,1,1]}/>:<sphereGeometry args={[1,36,24]}/>}<meshStandardMaterial color={color} side={DoubleSide} clippingPlanes={planes??[]} roughness={.48} metalness={.05} transparent={dim} opacity={dim?.24:1} depthWrite={!dim} emissive={shape.name===selected?'#384e43':'#000000'} emissiveIntensity={.28}/></mesh>
 }
 export function Path({tube,onSelect,selected,onHover,dim=false,planes}:{tube:Tube;onSelect:(name:string)=>void;selected:string;onHover?:((name:string)=>void)|undefined;dim?:boolean;planes?:Plane[]}){
- const curve=useMemo(()=>new CatmullRomCurve3(tube.points.map(p=>new Vector3(...p))),[tube])
- return <mesh raycast={visibleMeshRaycast} onPointerMove={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover?.(tube.name)}} onPointerOut={()=>onHover?.('')} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(tube.name)}}><tubeGeometry args={[curve,32,tube.radius,12,false]}/><meshStandardMaterial color={tube.name===selected?'#57d9bd':tube.color} side={DoubleSide} clippingPlanes={planes??[]} transparent={dim} opacity={dim?.24:1} depthWrite={!dim} emissive={tube.name===selected?'#384e43':'#000000'} emissiveIntensity={.28}/></mesh>
+ const curve=useMemo(()=>new CatmullRomCurve3(tube.points.map(p=>new Vector3(...p))),[tube.points])
+ const segments=Math.max(8,Math.min(64,tube.points.length*3))
+ return <mesh raycast={visibleMeshRaycast} {...(onHover ? {onPointerMove:(e:ThreeEvent<PointerEvent>)=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover(tube.name)},onPointerOut:()=>onHover('')} : {})} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(tube.name)}}><tubeGeometry args={[curve,segments,tube.radius,8,false]}/><meshStandardMaterial color={tube.name===selected?'#57d9bd':tube.color} side={DoubleSide} clippingPlanes={planes??[]} transparent={dim} opacity={dim?.24:1} depthWrite={!dim} emissive={tube.name===selected?'#384e43':'#000000'} emissiveIntensity={.28}/></mesh>
 }
 export const flowPoints:Point3[]=[[-.95,1.65,.66],[-.66,.54,.66],[-.58,.05,.7],[-.48,-.47,.72],[-.26,.87,.65],[-.45,1.18,.65],[-1.45,1.45,.65],[1.4,.85,.65],[.62,.57,.66],[.59,.05,.7],[.52,-.67,.72],[.25,.87,.65],[.28,1.45,.65]]
 const FLOW_PATHS:Tube[]=[

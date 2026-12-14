@@ -59,17 +59,17 @@ export function DetailPanel({module,lesson,selection,onSelect}:Props){
  </section>
 }
 
-interface AtlasDetailProps {part:AtlasPart;related?:Lesson;onExplore?:()=>void;onStudy?:()=>void}
-export function AtlasPartPanel({part,related,onExplore,onStudy}:AtlasDetailProps){
+interface AtlasDetailProps {part:AtlasPart;related?:Lesson;onExplore?:()=>void;onStudy?:()=>void;initialSelection?:string}
+export function AtlasPartPanel({part,related,onExplore,onStudy,initialSelection}:AtlasDetailProps){
  const heart=part.id==='heart',lung=part.id==='lung-left'||part.id==='lung-right'
  const [airways,setAirways]=useState(false)
  return <section className="detail-panel">
- <div className="panel-heading"><div><span className="eyebrow">ISOLATED ANATOMY</span><h2>{part.name}</h2></div><span className="atlas-chip">Atlas model</span></div>
+ <div className="panel-heading"><div><span className="eyebrow">ISOLATED ANATOMY</span><h2>{part.name}</h2></div><span className="atlas-chip">{part.asset?'Teaching model':'Atlas model'}</span></div>
  {heart&&related&&onExplore&&<div className="inside-entry"><button className="primary-button" onClick={onExplore}><ScanEye size={17}/> Go inside heart <ArrowUpRight size={16}/></button><span>Inspect chambers, valves and blood flow with the teaching model.</span></div>}
  {lung&&<div className="inside-entry"><button className="primary-button" onClick={()=>setAirways(v=>!v)}><ScanEye size={17}/>{airways?'Return to lung lobes':'Explore airways'}</button><span>{airways?'Isolated atlas airway meshes':'Inspect the trachea and branching bronchi.'}</span></div>}
  {onStudy&&<div className="inside-entry"><button className="primary-button" onClick={onStudy}><ScanEye size={17}/> Open detailed study <ArrowUpRight size={16}/></button></div>}
- <AtlasStudyExplorer key={part.id+String(airways)} part={part} airways={airways}/>
+ <AtlasStudyExplorer key={part.id+String(airways)} part={part} airways={airways} {...(!airways&&initialSelection?{initialSelection}:{})}/>
  {!heart&&related&&onExplore&&<div className="related-study"><div><span className="eyebrow">RELATED EXPLORATION</span><h3>{related.title}</h3><p>{related.summary}</p></div><button className="primary-button" onClick={onExplore}><ScanEye size={17}/> Explore related anatomy</button></div>}
- <p className="fine-print">Atlas geometry © Z-Anatomy / BodyParts3D, CC BY-SA 4.0. Source-order segments recovered from the atlas export. Educational reference, not a medical device.</p>
+ <p className="fine-print">{part.asset?'Simplified teaching geometry. Position and shape are approximate.':'Atlas geometry © Z-Anatomy / BodyParts3D, CC BY-SA 4.0. Source-order segments recovered from the atlas export. Educational reference, not a medical device.'}</p>
  </section>
 }

@@ -290,7 +290,7 @@ const atlasTopicAliases: Record<string, string> = {
   'bones-of-left-foot':'foot-bones', 'bones-of-right-foot':'foot-bones',
   'bones-of-left-hand':'hand-bones', 'bones-of-right-hand':'hand-bones',
   cardiac:'heart', breathing:'lung', 'lung-detail':'lung', 'kidney-detail':'kidney',
-  nephron:'kidney', 'bladder-detail':'bladder', 'brain-detail':'brain',
+  nephron:'kidney', 'bladder-detail':'bladder', 'urinary-bladder':'bladder', 'brain-detail':'brain',
   'cord-detail':'spinal-cord', 'eye-detail':'eye', 'ear-detail':'ear',
   'intestines-detail':'intestines', 'thyroid-detail':'thyroid',
   'adrenal-detail':'adrenal', 'adrenal-gland':'adrenal', 'pituitary-detail':'pituitary',

@@ -2,3 +2,17 @@
 @media(max-width:1200px){.course-heading,.top-divider{display:none}.topbar{gap:12px;padding:0 16px}.brand{min-width:auto}.lab-content{padding:20px}.lab-work-grid{grid-template-columns:minmax(0,1.35fr) minmax(250px,1fr)}}@media(max-width:950px){.learning-workspace{grid-template-columns:200px minmax(0,1fr)}.lab-work-grid{grid-template-columns:1fr}.lab-bottom-grid{grid-template-columns:1fr}.viewer.lab-viewer{height:380px}.lab-content{padding:16px}.lab-details{grid-template-columns:1fr}.top-work-tabs button{padding:7px}.header-right{gap:8px}}@media(max-width:720px){.learning-workspace{display:block}.lab-sidebar{position:static;height:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.lab-side-heading{display:none}.lab-nav,.lab-categories{display:flex;overflow-x:auto;gap:4px}.lab-nav button,.lab-categories button{white-space:nowrap;padding:9px;flex-shrink:0}.lab-divider{margin:10px 0}.lab-search{margin:0 0 7px}.lab-topic-list{display:flex;overflow-x:auto;gap:5px;border:0;margin:6px 0 0;padding:0}.lab-topic-list button{white-space:nowrap;flex-shrink:0;border:1px solid var(--line);font-size:13px}.lab-title-row h1{font-size:24px}.lab-content{padding:12px}.lab-title-row{gap:8px}.viewer.lab-viewer{height:325px}.lab-title-row .outline-button{flex-shrink:0}.lab-card{padding:14px}.lab-model-card{padding:0}.study-stats{grid-template-columns:1fr 1fr}.topbar{flex-wrap:wrap;height:auto;min-height:75px;padding:9px;gap:6px}.brand small{display:none}.brand strong{font-size:18px}.brand-icon{width:32px;height:32px}.top-work-tabs{order:3;width:100%}.top-work-tabs button{flex:1;justify-content:center}.header-right{gap:6px}.quality-control span{display:none}.guide-form{flex-wrap:wrap}.lab-row{flex-wrap:wrap}}
 .atlas-explore-tools{display:flex;gap:7px;flex-wrap:wrap;padding:11px 15px;background:#f5f8f8;border-bottom:1px solid var(--line)}.atlas-explore-tools button[aria-pressed=true]{background:#d6eee7;color:#087e75;border-color:#9cd5c5}
 .lab-software .software-tag,.atlas-software .software-tag{display:none}.lab-software .viewport-tag,.atlas-software .viewport-tag{z-index:2}.lab-software .viewport-tag:after,.atlas-software .viewport-tag:after{content:" · SOFTWARE 3D";font-weight:500;color:#b2c5cf}
+
+.atlas-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 2.5fr);
+  gap: 16px;
+  align-items: start;
+}
+.atlas-lab-search .lab-search { margin: 0; }
+.atlas-lab-search .lab-parts button { display: grid; gap: 3px; }
+.atlas-lab-search small { color: var(--muted); }
+.atlas-lab-search select { width: 100%; margin-top: 5px; }
+@media (max-width: 850px) {
+  .atlas-lab-grid { grid-template-columns: 1fr; }
+}

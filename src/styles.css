@@ -92,3 +92,9 @@
 .lab-details > .anatomy-profile {
   margin: 0;
 }
+
+.topic-list button small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
