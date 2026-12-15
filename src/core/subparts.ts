@@ -1,5 +1,5 @@
 import { BufferGeometry, Float32BufferAttribute, type Mesh } from 'three'
-import { atlasParts,getAtlasPart,type AtlasPart } from './catalog'
+import { atlasParts,getAtlasPart,groupOf,type AtlasPart,type GroupId } from './catalog'
 import { frameFromBounds, type ModelFrame } from './framing'
 import { axisIndex,sectionCoordinate,type Section } from './section'
 import type {Point3} from './types'
@@ -26,6 +26,10 @@ export function sourceReferenceNames(part:AtlasPart){
 export function anatomyDetail(part:AtlasPart,airways=false,lessonContext=false):Subpart[]{
  const related=lessonContext&&part.id==='spinal-cord'?['spinal-cord','spinal-nerve-roots-left','spinal-nerve-roots-right','sympathetic-trunk-left','sympathetic-trunk-right']:lessonContext&&part.id==='spleen'?['spleen','thymus']:airways?['trachea','bronchi']:part.id==='skull'?['skull','mandible']:part.id==='heart'?['heart','coronary-arteries','cardiac-veins']:part.id==='brain'?['brain','brainstem','cerebellum','cerebrum-deep-structures']:[part.id]
  return related.flatMap(id=>{const a=getAtlasPart(id);return a?subpartsFor(a):[]})
+}
+export function systemContextParts(part:AtlasPart,group:GroupId):Subpart[]{
+ const siblings=atlasParts.filter(p=>groupOf(p)===group&&(!part.variant||!p.variant||p.variant===part.variant))
+ return siblings.flatMap(p=>p.id===part.id?subpartsFor(p):[whole(p)])
 }
 export function detailFrame(parts:readonly Subpart[]):ModelFrame{
  const min:Point3=[Infinity,Infinity,Infinity],max:Point3=[-Infinity,-Infinity,-Infinity]

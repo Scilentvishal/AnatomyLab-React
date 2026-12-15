@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import {atlasParts,getAtlasPart} from './catalog'
-import {anatomyDetail,detailFrame,subpartsFor,sourceReferenceNames,outsideSlice,revealInSlice,indicesForRanges,segmentGeometry} from './subparts'
+import {anatomyDetail,detailFrame,subpartsFor,sourceReferenceNames,outsideSlice,revealInSlice,indicesForRanges,segmentGeometry,systemContextParts} from './subparts'
 import { BoxGeometry,Mesh,MeshBasicMaterial } from 'three'
 import {anatomyProfile} from '../modules/syllabus/study-profiles'
 import {subpartStudy} from '../modules/syllabus/subpart-info'
@@ -49,5 +49,16 @@ describe('selectable anatomical segments',()=>{
   const copy=segmentGeometry(mesh,[[2,1],[5,1]])
   expect(copy.index?.count).toBe(6);expect(g.index?.count).toBe(36)
   copy.dispose();g.dispose()
+ })
+ it('includes sibling system organs in systemContextParts so subparts are shown in full system context',()=>{
+  const trachea=getAtlasPart('trachea')!
+  const respParts=systemContextParts(trachea,'respiratory')
+  const meshIds=new Set(respParts.map(p=>p.meshId))
+  expect(meshIds.has('trachea')).toBe(true)
+  expect(meshIds.has('lung-left')).toBe(true)
+  expect(meshIds.has('lung-right')).toBe(true)
+  expect(meshIds.has('bronchi')).toBe(true)
+  expect(meshIds.has('diaphragm')).toBe(true)
+  expect(meshIds.has('larynx')).toBe(true)
  })
 })

@@ -98,3 +98,29 @@
   color: var(--muted);
   font-weight: 400;
 }
+
+@media (min-width: 801px) {
+  .workspace {
+    height: calc(100vh - 75px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .workspace-head,
+  .atlas-note-box,
+  .workspace > .footer {
+    flex-shrink: 0;
+  }
+  .explorer-layout {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .explorer-layout > .body-panel,
+  .explorer-layout > .detail-panel {
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
