@@ -20,7 +20,7 @@ export function searchAtlasStudies(query:string,group:GroupId|'all'='all') {
   return studyIndex.filter(item=>{
     if(group!=='all'&&groupOf(item.part)!==group)return false
     if(!words.length)return !item.selection
-    const subject=(item.name+' '+item.part.name).toLowerCase()
+    const subject=(item.selection?.startsWith('ref:')?item.name:item.name+' '+item.part.name).toLowerCase()
     return words.every(word=>subject.includes(word)||word.endsWith('s')&&subject.includes(word.slice(0,-1)))
   })
 }

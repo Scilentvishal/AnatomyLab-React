@@ -27,7 +27,7 @@ export function makeScene(id:LabModel,step:number):Diagram{
  case 'cardiac':return d // Reuses the existing chamber model in the view.
  case 'breathing':{
   const expansion=[1,1.08,1.16,1.06][step]??1
-  d.shapes=[S('lungs',[-.76,-.1,0],[.65*expansion,1.22*expansion,.55],R),S('lungs',[.76,-.1,0],[.65*expansion,1.18*expansion,.55],R),S('diaphragm',[0,-1.27-(expansion-1)*1.8,0],[1.42,.18+(1.16-expansion)*.65,.66],Y)]
+  d.shapes=[S('lungs',[-.76,-.1,0],[.65*expansion,1.22*expansion,.55],R,'lung'),S('lungs',[.76,-.1,0],[.65*expansion,1.18*expansion,.55],R,'lung'),S('diaphragm',[0,-1.27-(expansion-1)*1.8,0],[1.42,.18+(1.16-expansion)*.65,.66],Y)]
   d.tubes=[T('airway',[[0,1.75,0],[0,.95,.04],[0,.35,.06]],B,.13),T('airway',[[0,.65,.1],[-.55,.2,.52],[-.95,-.3,.54]],B,.10),T('airway',[[0,.65,.1],[.55,.2,.52],[.95,-.3,.54]],B,.1)]
   break
  }
@@ -44,8 +44,13 @@ export function makeScene(id:LabModel,step:number):Diagram{
   break
  }
  case 'nephron':{
-  d.shapes=[S('capsule',[-1.27,.95,-.1],[.65,.65,.42],Y,'shell'),...span(9,i=>S('glomerulus',[-1.27+Math.sin(i*2.1)*.33,.95+Math.cos(i*2.1)*.33,.16],[.19,.19,.18],R)),particle(step===0?'capsule':step===3?'duct':'tubule',[-.83,-.2,.78,1.65][step]??1.65,[.9,-.5,.6,-.8][step]??-.8,.3,'#f6e49b')]
-  d.tubes=[T('tubule',[[-.74,.7,.03],[-.15,.7,.05],[-.65,.18,.04],[-.1,-.15,0],[-.38,-1.27,0],[.35,-1.34,0],[.65,-.08,0],[.25,.62,.03],[1.06,.95,.06],[1.4,.55,.04]],C,.105),T('duct',[[1.62,1.3,0],[1.62,.55,0],[1.62,-1.5,0]],B,.13)]
+  d.shapes=[S('capsule',[-1.27,.95,-.1],[.65,.65,.42],Y,'shell'),...span(9,i=>S('glomerulus',[-1.27+Math.sin(i*2.1)*.33,.95+Math.cos(i*2.1)*.33,.16],[.19,.19,.18],R)),particle(step===0?'capsule':step===1?'pct':step===2?'dct':'duct',[-.83,-.25,.78,1.62][step]??1.62,[.9,.5,.75,-.8][step]??-.8,.3,'#f6e49b')]
+  d.tubes=[
+    T('pct',[[-.74,.7,.03],[-.15,.7,.05],[-.65,.18,.04],[-.32,-.05,.02]],C,.105),
+    T('henle',[[-.32,-.05,.02],[-.38,-1.27,0],[.35,-1.34,0],[.42,-.05,.02]],'#5d9fd6',.085),
+    T('dct',[[.42,-.05,.02],[.25,.62,.03],[1.06,.95,.06],[1.4,.55,.04]],N,.095),
+    T('duct',[[1.62,1.3,0],[1.62,.55,0],[1.62,-1.5,0]],B,.13)
+  ]
   break
  }
  case 'artery':{

@@ -285,7 +285,7 @@
     ],
     "description": "Processes absorbed nutrients, makes bile and carries out hundreds of metabolic functions. It is the largest internal organ.",
     "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
-    "topic": "biliary-detail"
+    "topic": "liver-detail"
   },
   {
     "id": "gallbladder",
@@ -389,7 +389,7 @@
     ],
     "description": "Releases digestive enzymes into the duodenum and hormones such as insulin into the blood.",
     "source": "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-introduction",
-    "topic": "biliary-detail"
+    "topic": "pancreas-detail"
   },
   {
     "id": "duodenum",

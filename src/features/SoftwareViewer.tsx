@@ -1,12 +1,12 @@
 import { useEffect,useMemo,useRef,useState } from 'react'
-import { Box3, Color, Matrix4, Mesh, Vector3, Euler, Quaternion, SphereGeometry, CylinderGeometry, TorusGeometry, BoxGeometry, TubeGeometry, CatmullRomCurve3, type BufferGeometry, type Object3D, type BufferAttribute, type InterleavedBufferAttribute } from 'three'
+import { Box3, Color, Matrix4, Mesh, Vector3, Euler, Quaternion, SphereGeometry, CylinderGeometry, TorusGeometry, BoxGeometry, CapsuleGeometry, ConeGeometry, TubeGeometry, CatmullRomCurve3, type BufferGeometry, type Object3D, type BufferAttribute, type InterleavedBufferAttribute } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { Minus, Plus, RotateCcw, Maximize2 } from 'lucide-react'
 import { useExplorer } from '../core/store'
 import { pointInScreenTriangle,pickBodyPart,type BodyHit } from '../core/picking'
-import { chamberShell } from '../core/geometry'
+import { chamberShell, ventricleShell, valveLeafletRing, beanShell, lungLobeShell, stomachShell } from '../core/geometry'
 import { axisIndex,clipTriangle,sectionCoordinate,type Section } from '../core/section'
 import type { ModelFrame } from '../core/framing'
 import {indicesForRanges,type TriangleRange} from '../core/subparts'
@@ -57,7 +57,7 @@ async function collect(scene:Object3D,asset:SoftwareAsset,budget:number):Promise
  }
  return result
 }
-export interface SoftwareShape {name:string;pos:Point3;scale:Point3;color:string;type?:'sphere'|'cylinder'|'torus'|'box'|'shell';rotation?:Point3;thickness?:number}
+export interface SoftwareShape {name:string;pos:Point3;scale:Point3;color:string;type?:'sphere'|'cylinder'|'torus'|'box'|'shell'|'capsule'|'cone'|'ventricle'|'valve'|'bean'|'lung'|'stomach';rotation?:Point3;thickness?:number;cusps?:number}
 interface SoftwareTube {name:string;points:Point3[];color:string;radius:number}
 interface Props{assets?:SoftwareAsset[];shapes?:SoftwareShape[];tubes?:SoftwareTube[];flow?:Point3[];frame?:ModelFrame;selectedName?:string;dimOthers?:boolean;onReset?:()=>void;onSelect?:(name:string)=>void;label?:string;isBody?:boolean;resetKey?:number;section?:Section|null;onHover?:((name:string)=>void)|undefined;identify?:boolean;hiddenNames?:readonly string[];sectionFrame?:ModelFrame}
 export function SoftwareViewer({assets,shapes,tubes,flow,frame,selectedName,dimOthers=false,onReset,onSelect,label,isBody=false,resetKey=0,section,onHover,identify=false,hiddenNames=[],sectionFrame}:Props){
@@ -202,7 +202,7 @@ function geometryTriangles(geo:BufferGeometry,name:string,color:string,matrix:Ma
  geo.dispose();return output
 }
 function shapeTriangles(s:SoftwareShape,detailed:boolean):Triangle[]{
- const geo=s.type==='shell'?chamberShell(s.thickness,detailed?20:14):s.type==='torus'?new TorusGeometry(1,.29,detailed?12:8,detailed?32:20):s.type==='cylinder'?new CylinderGeometry(1,1,2,detailed?28:18):s.type==='box'?new BoxGeometry(1,1,1):new SphereGeometry(1,detailed?24:16,detailed?16:10)
+ const geo=s.type==='shell'?chamberShell(s.thickness,detailed?20:14):s.type==='ventricle'?ventricleShell(s.thickness,detailed?20:14):s.type==='valve'?valveLeafletRing(s.cusps,detailed?20:14):s.type==='bean'?beanShell(s.thickness,detailed?22:14):s.type==='lung'?lungLobeShell(detailed?20:14):s.type==='stomach'?stomachShell(s.thickness,detailed?20:14):s.type==='torus'?new TorusGeometry(1,.29,detailed?12:8,detailed?32:20):s.type==='cylinder'?new CylinderGeometry(1,1,2,detailed?28:18):s.type==='box'?new BoxGeometry(1,1,1):s.type==='capsule'?new CapsuleGeometry(.7,1.1,detailed?8:5,detailed?20:12):s.type==='cone'?new ConeGeometry(1,2,detailed?24:14):new SphereGeometry(1,detailed?24:16,detailed?16:10)
  const matrix=new Matrix4().compose(new Vector3(...s.pos),new Quaternion().setFromEuler(new Euler(...(s.rotation??[0,0,0]))),new Vector3(...s.scale))
  return geometryTriangles(geo,s.name,s.color,matrix)
 }

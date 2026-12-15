@@ -13,13 +13,22 @@ import './lab.css'
 
 const icons={Anatomy:Layers,Physiology:Activity,Pathology:HeartPulse,Pharmacology:FlaskConical,Histology:Microscope}
 const relatedTopics: Partial<Record<LabTopic['id'],LabTopic['id'][]>> = {
- 'lung-detail':['breathing'], breathing:['lung-detail'],
- 'kidney-detail':['nephron','bladder-detail'], nephron:['kidney-detail'], 'bladder-detail':['kidney-detail'],
- 'brain-detail':['cord-detail'], 'cord-detail':['brain-detail'],
- 'upper-gut':['intestines-detail','biliary-detail'],
+ 'lung-detail':['breathing','diaphragm-detail','alveolus-exchange'], breathing:['lung-detail','diaphragm-detail','alveolus-exchange'], 'diaphragm-detail':['lung-detail','breathing'], 'alveolus-exchange':['lung-detail','breathing'],
+ 'kidney-detail':['nephron-detail','nephron','bladder-detail'], nephron:['kidney-detail','nephron-detail'], 'nephron-detail':['kidney-detail','nephron'], 'bladder-detail':['kidney-detail'],
+ 'brain-detail':['cord-detail','synapse-detail','reflex-arc-detail'], 'cord-detail':['brain-detail','reflex-arc-detail'],
+ neuron:['synapse-detail','reflex-arc-detail'], 'synapse-detail':['neuron','brain-detail'], 'reflex-arc-detail':['cord-detail','neuron'],
+ 'skeletal-muscle':['sarcomere-detail','long-bone'], 'sarcomere-detail':['skeletal-muscle','muscle'],
+ 'ear-detail':['cochlea-corti-detail','long-bone'], 'cochlea-corti-detail':['ear-detail'],
+ 'ovarian-detail':['ovary-follicle-detail','blastocyst-detail'], 'ovary-follicle-detail':['ovarian-detail'], 'blastocyst-detail':['ovarian-detail'],
+ 'testicular-detail':['seminiferous-detail'], 'seminiferous-detail':['testicular-detail'],
+ 'upper-gut':['intestines-detail','biliary-detail','liver-detail','pancreas-detail'],
  'intestines-detail':['upper-gut','biliary-detail'],
- 'biliary-detail':['lobule-detail','islet-detail'], 'lobule-detail':['biliary-detail'], 'islet-detail':['biliary-detail'],
- 'long-bone':['bone','joint','ear-detail'], bone:['long-bone'], joint:['long-bone'], 'ear-detail':['long-bone'],
+ 'biliary-detail':['liver-detail','pancreas-detail','lobule-detail','islet-detail'],
+ 'liver-detail':['biliary-detail','lobule-detail','portal-detail'],
+ 'pancreas-detail':['biliary-detail','islet-detail'],
+ 'portal-detail':['liver-detail','biliary-detail'],
+ 'lobule-detail':['liver-detail','biliary-detail'], 'islet-detail':['pancreas-detail','biliary-detail'],
+ 'long-bone':['bone','joint','ear-detail'], bone:['long-bone'], joint:['long-bone'],
 }
 type Page='lab'|'library'|'tutor'|'assessment'|'parts'
 const maxStep=(topic:LabTopic)=>topic.steps.length-1
@@ -62,13 +71,14 @@ function TopicLab({topic,onAtlas,onTopic}:{topic:LabTopic;onAtlas:(p:AtlasPart)=
  const [step,setStep]=useState(0),[playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1),[selected,setSelected]=useState(''),[practical,setPractical]=useState(false),[target,setTarget]=useState(0),[feedback,setFeedback]=useState('')
  const saved=useStudy(s=>s.saved),toggleSaved=useStudy(s=>s.toggleSaved),complete=useStudy(s=>s.complete),completed=useStudy(s=>s.completed)
  const part=topic.parts.find(p=>p.id===selected),phase=topic.steps[step]!,partAtlas=topic.atlasId?getAtlasPart(topic.atlasId):undefined
- const [isolated,setIsolated]=useState(false),[zoomed,setZoomed]=useState(false)
+ const [isolated,setIsolated]=useState(false),[zoomed,setZoomed]=useState(false),[detailTab,setDetailTab]=useState<'structures'|'notes'|'quiz'>('structures')
  const topicProfile=anatomyProfile(topic.id)
  const profile=(part&&anatomyProfile(part.name))??topicProfile
  const anatomy=topic.category==='Anatomy'
  const related=(relatedTopics[topic.id]??[]).flatMap(id=>getTopic(id)??[])
  const isSaved=saved.some(x=>x.id===topic.id&&x.kind==='lab')
  const targetPart=topic.parts[target]!
+ const activeTab=practical?'structures':detailTab
  useEffect(()=>{const stop=()=>{if(document.hidden)setPlaying(false)};document.addEventListener('visibilitychange',stop);return()=>document.removeEventListener('visibilitychange',stop)},[])
  const pick=(id:string)=>{setIsolated(false);setZoomed(anatomy&&!practical&&id!==selected);setSelected(previous=>anatomy&&!practical&&previous===id?'':id);if(practical)setFeedback(id===targetPart.id?'Correct — you located '+targetPart.name+'.':'Not quite. Try another part.')}
  const changeStep=(n:number)=>{setPlaying(false);setStep(n);if(practical){setSelected('');setFeedback('')}}
@@ -79,13 +89,25 @@ function TopicLab({topic,onAtlas,onTopic}:{topic:LabTopic;onAtlas:(p:AtlasPart)=
  <LabViewport topic={topic} step={step} playing={playing&&!practical} speed={speed} onAdvance={setStep} selected={selected} onSelect={pick} practical={practical} isolated={isolated} zoomed={zoomed} onRestore={()=>{setIsolated(false);setZoomed(false)}}/>
  <div className="lab-model-footer">Drag to rotate · Click a structure · Scroll to zoom</div>
  {!anatomy&&<div className="lab-steps"><div className="lab-row"><strong>{phase.name}</strong><span>{step+1}/{topic.steps.length}</span></div><div className="lab-play"><button aria-label="Previous step" onClick={()=>changeStep((step+topic.steps.length-1)%topic.steps.length)}><ChevronLeft size={17}/></button><button aria-label={playing?'Pause process':'Play process'} onClick={()=>setPlaying(v=>!v)} disabled={practical}>{playing?<Pause size={18}/>:<Play size={18}/>}</button><button aria-label="Next step" onClick={()=>changeStep((step+1)%topic.steps.length)}><ChevronRight size={17}/></button><input type="range" aria-label="Process phase" min={0} max={maxStep(topic)} value={step} step={1} onChange={e=>changeStep(Number(e.target.value))}/><select aria-label="Process speed" value={speed} onChange={e=>setSpeed(Number(e.target.value))}><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></div><div className="phase-buttons">{topic.steps.map((s,i)=><button key={s.name} className={i===step?'active':''} onClick={()=>changeStep(i)}>{s.name}</button>)}</div><p>{phase.detail}</p>{topic.id==='kinetics'&&<div className="relative-amount"><strong>{Math.round(fractionRemaining(step)*10000)/100}% remaining</strong><div className="lab-progress"><i style={{width:fractionRemaining(step)*100+'%'}}/></div><small>{step} hypothetical half-lives elapsed · normalized model</small></div>}</div>}</section>
- <aside className="lab-details"><section className="lab-card"><h3>{practical?'Identification choices':'Anatomical structures'}</h3><p className="lab-muted">{practical?'Choose the structure asked for above.':anatomy?'Click the model or select a structure to learn what it does.':'Click the model or select a name to highlight its geometry when visible. Some parts appear only in particular process phases.'}</p><div className="lab-parts">{topic.parts.map((p,index)=><button key={p.id} className={p.id===selected?'active':''} aria-pressed={p.id===selected} onClick={()=>pick(p.id)}><i style={{background:p.color}}/>{practical?'Structure color '+(index+1):p.name}</button>)}</div>{!practical&&part&&<div className="lab-structure-info"><span className="eyebrow">SELECTED STRUCTURE</span><h3>{part.name}</h3><p>{part.description}</p>{anatomy&&<button className="outline-button" aria-pressed={isolated} onClick={()=>{setZoomed(false);setIsolated(value=>!value)}}><Focus size={16}/>{isolated?'Show whole model':'Isolate & zoom'}</button>}</div>}{!practical&&partAtlas&&<button className="outline-button atlas-open" onClick={()=>onAtlas(partAtlas)}><Layers size={16}/> Open in body atlas</button>}<p className="lab-muted">Teaching model; not to scale or intended for clinical measurement.</p><a href={topic.source} target="_blank" rel="noreferrer">Read educational reference</a></section>
- {!practical&&profile&&<ProfileStudy profile={profile}/>}
- {!practical&&topicProfile&&profile!==topicProfile&&<details className="anatomy-overview"><summary>{topicProfile.name} overview</summary><ProfileStudy profile={topicProfile}/></details>}
- {topic.id==='cardiac'&&<section className="lab-card cardiac-calcs"><OutputCalculator/><EcgTrace/></section>}
- {related.length>0&&<section className="lab-card"><h3>Related studies</h3><div className="lab-parts">{related.map(t=><button key={t.id} onClick={()=>onTopic(t.id)}>{t.title}</button>)}</div></section>}
- <TopicQuiz key={topic.id} topic={topic}/></aside></div>
- <div className="lab-bottom-grid"><StudyNote id={topic.id} title={topic.title} kind="lab"/><section className="lab-card complete-card"><h3>Study checklist</h3><p>Mark this topic after reviewing its structures and completing the knowledge check.</p><button className="primary-button" disabled={completed.includes(topic.id)} onClick={()=>complete(topic.id)}><Check size={18}/>{completed.includes(topic.id)?'Completed':'Mark completed'}</button></section></div>
+ <aside className="lab-details">
+  {!practical&&<div className="inspector-tabs lab-inspector-tabs" role="tablist" aria-label="Topic panels">
+   <button type="button" role="tab" aria-selected={activeTab==='structures'} className={activeTab==='structures'?'active':''} onClick={()=>setDetailTab('structures')}><Layers size={15}/> Structures</button>
+   <button type="button" role="tab" aria-selected={activeTab==='notes'} className={activeTab==='notes'?'active':''} onClick={()=>setDetailTab('notes')}><BookOpen size={15}/> Notes</button>
+   <button type="button" role="tab" aria-selected={activeTab==='quiz'} className={activeTab==='quiz'?'active':''} onClick={()=>setDetailTab('quiz')}><GraduationCap size={15}/> Quiz</button>
+  </div>}
+  {activeTab==='structures'&&<>
+   <section className="lab-card"><h3>{practical?'Identification choices':'Anatomical structures'}</h3><p className="lab-muted">{practical?'Choose the structure asked for above.':anatomy?'Click the model or select a structure to learn what it does.':'Click the model or select a name to highlight its geometry when visible.'}</p><div className="lab-parts">{topic.parts.map((p,index)=><button key={p.id} className={p.id===selected?'active':''} aria-pressed={p.id===selected} onClick={()=>pick(p.id)}><i style={{background:p.color}}/>{practical?'Structure color '+(index+1):p.name}</button>)}</div>{!practical&&part&&<div className="lab-structure-info"><span className="eyebrow">SELECTED STRUCTURE</span><h3>{part.name}</h3><p>{part.description}</p>{anatomy&&<button className="outline-button" aria-pressed={isolated} onClick={()=>{setZoomed(false);setIsolated(value=>!value)}}><Focus size={16}/>{isolated?'Show whole model':'Isolate & zoom'}</button>}</div>}{!practical&&partAtlas&&<button className="outline-button atlas-open" onClick={()=>onAtlas(partAtlas)}><Layers size={16}/> Open in body atlas</button>}<a href={topic.source} target="_blank" rel="noreferrer">Read educational reference</a></section>
+   {!practical&&related.length>0&&<section className="lab-card"><h3>Related studies</h3><div className="related-pills">{related.map(t=><button key={t.id} className="outline-button" onClick={()=>onTopic(t.id)}>{t.title}</button>)}</div></section>}
+  </>}
+  {activeTab==='notes'&&<>
+   {profile&&<ProfileStudy profile={profile}/>}
+   {topicProfile&&profile!==topicProfile&&<details className="anatomy-overview"><summary>{topicProfile.name} overview</summary><ProfileStudy profile={topicProfile}/></details>}
+   {topic.id==='cardiac'&&<section className="lab-card cardiac-calcs"><OutputCalculator/><EcgTrace/></section>}
+   <StudyNote id={topic.id} title={topic.title} kind="lab"/>
+   <section className="lab-card complete-card"><h3>Study checklist</h3><p>Mark this topic after reviewing its structures and completing the knowledge check.</p><button className="primary-button" disabled={completed.includes(topic.id)} onClick={()=>complete(topic.id)}><Check size={18}/>{completed.includes(topic.id)?'Completed':'Mark completed'}</button></section>
+  </>}
+  {activeTab==='quiz'&&<TopicQuiz key={topic.id} topic={topic}/>}
+ </aside></div>
  </div>
 }
 export default function LabWorkspace({onAtlas,initialTopic,initialAtlas}:{onAtlas:(p:AtlasPart,selection?:string)=>void;initialTopic?:LabTopic['id'];initialAtlas?:AtlasPart}){

@@ -3,25 +3,47 @@ import { visibleMeshRaycast } from '../core/picking'
 import { useFrame,useThree } from '@react-three/fiber'
 import { useEffect,useMemo,useRef } from 'react'
 import { CatmullRomCurve3, Vector3, type Group, type Mesh, MeshBasicMaterial, Box3, DoubleSide, Plane } from 'three'
-import { chamberShell } from '../core/geometry'
+import { chamberShell, ventricleShell, valveLeafletRing, beanShell, lungLobeShell, stomachShell } from '../core/geometry'
 import { sectionCoordinate,sectionNormal,type Section } from '../core/section'
 import { frameFromBounds, type ModelFrame } from '../core/framing'
 import type { Point3 } from '../core/types'
 import { useExplorer } from '../core/store'
 import type { ModelKind } from '../modules/syllabus/lessons'
-export interface Shape {name:string;motionId?:string;pos:Point3;scale:Point3;color:string;type?:'sphere'|'cylinder'|'torus'|'box'|'shell';rotation?:Point3;thickness?:number}
+export interface Shape {name:string;motionId?:string;pos:Point3;scale:Point3;color:string;type?:'sphere'|'cylinder'|'torus'|'box'|'shell'|'capsule'|'cone'|'ventricle'|'valve'|'bean'|'lung'|'stomach';rotation?:Point3;thickness?:number;cusps?:number}
 export interface Tube {name:string;points:Point3[];color:string;radius:number}
 export interface Diagram {shapes:Shape[];tubes:Tube[]}
 const S=(name:string,pos:Point3,scale:Point3,color:string,type:Shape['type']='sphere',rotation:Point3=[0,0,0]):Shape=>({name,pos,scale,color,type,rotation})
 const T=(name:string,points:Point3[],color:string,radius=.045):Tube=>({name,points,color,radius})
 const red='#d95760',blue='#4c8de0',gold='#dec09a',green='#60bca0',nerve='#f5c15d'
 const heart:Diagram={shapes:[
- {...S('Right atrium',[-.66,.54,.1],[.51,.45,.46],blue,'shell'),thickness:.12},{...S('Left atrium',[.62,.57,.1],[.49,.42,.45],red,'shell'),thickness:.12},{...S('Right ventricle',[-.48,-.47,.1],[.57,.78,.55],blue,'shell'),thickness:.17},{...S('Left ventricle',[.52,-.67,.08],[.61,.94,.64],red,'shell'),thickness:.29},
- S('Tricuspid valve',[-.58,.05,.4],[.37,.07,.27],gold,'torus',[Math.PI/2,0,0]),S('Mitral valve',[.59,.05,.4],[.37,.07,.27],gold,'torus',[Math.PI/2,0,0]),S('Pulmonary valve',[-.25,.87,.36],[.16,.08,.16],gold,'torus',[Math.PI/2,0,0]),S('Aortic valve',[.25,.87,.36],[.16,.08,.16],gold,'torus',[Math.PI/2,0,0]),
- S('Interventricular septum',[.02,-.52,-.14],[.13,.72,.38],'#b97b82'),
- S('Papillary muscles',[-.63,-.7,-.04],[.09,.22,.09],'#d9a6a0'),S('Papillary muscles',[.36,-.91,-.04],[.09,.24,.09],'#d9a6a0'),S('Papillary muscles',[.71,-.92,-.04],[.09,.24,.09],'#d9a6a0')
-],tubes:[T('Aorta',[[.52,-.24,-.18],[.27,.65,-.1],[.28,1.45,-.12],[.7,1.62,-.25],[1.04,1.3,-.45]],red,.18),T('Pulmonary trunk & arteries',[[-.4,-.15,.08],[-.26,.7,.13],[-.45,1.1,.12],[-1.25,1.18,-.13]],blue,.15),T('Pulmonary veins',[[1.4,.75,-.2],[.98,.78,-.19],[.61,.55,.05]],red,.12),T('Venae cavae',[[-.95,1.65,-.1],[-.95,.95,-.1],[-.66,.54,.03]],blue,.16),T('Venae cavae',[[-1.2,-1.3,-.16],[-1.0,-.15,-.16],[-.66,.54,.03]],blue,.14),
- T('Chordae tendineae',[[-.63,-.54,.02],[-.68,-.24,.15],[-.75,.04,.31]],'#f3d6ab',.018),T('Chordae tendineae',[[.36,-.71,.03],[.38,-.28,.15],[.45,.05,.31]],'#f3d6ab',.018),T('Chordae tendineae',[[.71,-.71,.03],[.71,-.28,.15],[.72,.05,.31]],'#f3d6ab',.018)]}
+ {...S('Right atrium',[-.56,.42,.04],[.46,.40,.40],'#3f7cc4','shell'),thickness:.11},
+ {...S('Left atrium',[.50,.46,.04],[.44,.38,.40],'#cf4b55','shell'),thickness:.11},
+ {...S('Right ventricle',[-.36,-.52,.05],[.50,.78,.48],'#3570b8','ventricle',[0,0,.18]),thickness:.16},
+ {...S('Left ventricle',[.36,-.60,.04],[.54,.90,.52],'#c83f4a','ventricle',[0,0,-.14]),thickness:.28},
+ {...S('Tricuspid valve',[-.46,.04,.14],[.24,.16,.22],gold,'valve',[0,0,.12]),cusps:3},
+ {...S('Mitral valve',[.44,.05,.14],[.23,.16,.21],gold,'valve',[0,0,-.10]),cusps:2},
+ {...S('Pulmonary valve',[-.18,.38,.24],[.14,.14,.14],gold,'valve',[.25,0,.18]),cusps:3},
+ {...S('Aortic valve',[.14,.34,.14],[.14,.14,.14],gold,'valve',[.15,0,-.15]),cusps:3},
+ S('Interventricular septum',[.02,-.56,-.02],[.14,.72,.34],'#a84a58','capsule',[0,0,-.04]),
+ S('Papillary muscles',[-.46,-.82,.02],[.075,.16,.075],'#7a93c4','cone'),
+ S('Papillary muscles',[.24,-.96,.02],[.08,.18,.08],'#d8888d','cone'),
+ S('Papillary muscles',[.54,-.94,.02],[.08,.18,.08],'#d8888d','cone')
+],tubes:[
+ T('Aorta',[[.14,.34,.06],[.08,.88,-.02],[.24,1.34,-.14],[.56,1.32,-.24],[.72,.92,-.32],[.68,-.95,-.36]],red,.15),
+ T('Aorta',[[.12,1.24,-.09],[-.04,1.66,-.08]],red,.068),
+ T('Aorta',[[.30,1.33,-.16],[.28,1.72,-.16]],red,.058),
+ T('Aorta',[[.48,1.31,-.22],[.56,1.68,-.24]],red,.058),
+ T('Pulmonary trunk & arteries',[[-.24,-.10,.18],[-.18,.42,.22],[-.12,.92,.14],[-.55,1.04,.02],[-1.05,1.02,-.08]],blue,.125),
+ T('Pulmonary trunk & arteries',[[-.12,.92,.14],[.46,.98,.02],[.98,.94,-.08]],blue,.11),
+ T('Pulmonary veins',[[1.18,.66,-.12],[.84,.60,-.04],[.56,.50,.02]],red,.085),
+ T('Pulmonary veins',[[1.16,.36,-.12],[.84,.38,-.04],[.56,.40,.02]],red,.085),
+ T('Venae cavae',[[-.78,1.56,-.06],[-.74,.98,-.04],[-.62,.52,.02]],blue,.135),
+ T('Venae cavae',[[-.92,-1.18,-.14],[-.84,-.28,-.10],[-.64,.32,.00]],blue,.13),
+ T('Chordae tendineae',[[-.46,-.68,.04],[-.47,-.34,.10],[-.50,.00,.14]],'#f3d6ab',.015),
+ T('Chordae tendineae',[[-.46,-.68,.04],[-.40,-.34,.10],[-.36,.00,.14]],'#f3d6ab',.015),
+ T('Chordae tendineae',[[.24,-.80,.04],[.28,-.36,.10],[.34,.01,.14]],'#f3d6ab',.015),
+ T('Chordae tendineae',[[.54,-.78,.04],[.54,-.36,.10],[.52,.01,.14]],'#f3d6ab',.015)
+]}
 export const diagrams:Record<ModelKind,Diagram>={
 heart,
 joint:{shapes:[S('Femur',[0,1.01,0],[.39,.85,.38],gold,'cylinder'),S('Femur',[-.33,.3,0],[.42,.38,.43],gold),S('Femur',[.33,.3,0],[.42,.38,.43],gold),S('Articular cartilage',[-.32,.08,.02],[.43,.13,.43],'#8dd5d7'),S('Articular cartilage',[.32,.08,.02],[.43,.13,.43],'#8dd5d7'),S('Joint cavity',[0,-.09,0],[.65,.09,.49],'#71c6dd'),S('Tibia',[0,-1.05,0],[.39,.81,.39],gold,'cylinder'),S('Tibia',[0,-.36,0],[.66,.25,.45],gold)],tubes:[T('Ligament',[[-.56,.48,.13],[-.66,.08,.16],[-.54,-.5,.13]],'#ead9b2',.09),T('Ligament',[[.56,.48,.13],[.66,.08,.16],[.54,-.5,.13]],'#ead9b2',.09)]},
@@ -41,19 +63,29 @@ conduction:{shapes:[...heart.shapes.slice(0,4),S('SA node',[-.8,.7,.53],[.12,.12
 }
 export function Solid({shape,selected,onSelect,onHover,dim=false,planes}:{shape:Shape;selected:string;onSelect:(name:string)=>void;onHover?:((name:string)=>void)|undefined;dim?:boolean;planes?:Plane[]}){
  const color=shape.name===selected?'#57d9bd':shape.color
- const shell=useMemo(()=>shape.type==='shell'?chamberShell(shape.thickness):null,[shape.type,shape.thickness])
- useEffect(()=>()=>shell?.dispose(),[shell])
- return <mesh position={shape.pos} scale={shape.scale} rotation={shape.rotation??[0,0,0]} raycast={visibleMeshRaycast} {...(onHover ? {onPointerMove:(e:ThreeEvent<PointerEvent>)=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover(shape.name)},onPointerOut:()=>onHover('')} : {})} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(shape.name)}}>{shell?<primitive object={shell} attach="geometry"/>:shape.type==='cylinder'?<cylinderGeometry args={[1,1,2,40]}/>:shape.type==='torus'?<torusGeometry args={[1,.29,18,48]}/>:shape.type==='box'?<boxGeometry args={[1,1,1]}/>:<sphereGeometry args={[1,36,24]}/>}<meshStandardMaterial color={color} side={DoubleSide} clippingPlanes={planes??[]} roughness={.48} metalness={.05} transparent={dim} opacity={dim?.24:1} depthWrite={!dim} emissive={shape.name===selected?'#384e43':'#000000'} emissiveIntensity={.28}/></mesh>
+ const customGeo=useMemo(()=>{
+  switch(shape.type){
+   case 'shell':return chamberShell(shape.thickness)
+   case 'ventricle':return ventricleShell(shape.thickness)
+   case 'valve':return valveLeafletRing(shape.cusps)
+   case 'bean':return beanShell(shape.thickness)
+   case 'lung':return lungLobeShell()
+   case 'stomach':return stomachShell(shape.thickness)
+   default:return null
+  }
+ },[shape.type,shape.thickness,shape.cusps])
+ useEffect(()=>()=>customGeo?.dispose(),[customGeo])
+ return <mesh position={shape.pos} scale={shape.scale} rotation={shape.rotation??[0,0,0]} raycast={visibleMeshRaycast} {...(onHover ? {onPointerMove:(e:ThreeEvent<PointerEvent>)=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover(shape.name)},onPointerOut:()=>onHover('')} : {})} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(shape.name)}}>{customGeo?<primitive object={customGeo} attach="geometry"/>:shape.type==='cylinder'?<cylinderGeometry args={[1,1,2,40]}/>:shape.type==='torus'?<torusGeometry args={[1,.29,20,48]}/>:shape.type==='box'?<boxGeometry args={[1,1,1]}/>:shape.type==='capsule'?<capsuleGeometry args={[.7,1.1,12,24]}/>:shape.type==='cone'?<coneGeometry args={[1,2,28]}/>:<sphereGeometry args={[1,36,24]}/>}<meshPhysicalMaterial color={color} side={DoubleSide} clippingPlanes={planes??[]} roughness={.38} metalness={.02} clearcoat={.28} clearcoatRoughness={.42} transparent={dim} opacity={dim?.22:1} depthWrite={!dim} emissive={shape.name===selected?'#2a5a4e':'#000000'} emissiveIntensity={.32}/></mesh>
 }
 export function Path({tube,onSelect,selected,onHover,dim=false,planes}:{tube:Tube;onSelect:(name:string)=>void;selected:string;onHover?:((name:string)=>void)|undefined;dim?:boolean;planes?:Plane[]}){
  const curve=useMemo(()=>new CatmullRomCurve3(tube.points.map(p=>new Vector3(...p))),[tube.points])
- const segments=Math.max(8,Math.min(64,tube.points.length*3))
- return <mesh raycast={visibleMeshRaycast} {...(onHover ? {onPointerMove:(e:ThreeEvent<PointerEvent>)=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover(tube.name)},onPointerOut:()=>onHover('')} : {})} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(tube.name)}}><tubeGeometry args={[curve,segments,tube.radius,8,false]}/><meshStandardMaterial color={tube.name===selected?'#57d9bd':tube.color} side={DoubleSide} clippingPlanes={planes??[]} transparent={dim} opacity={dim?.24:1} depthWrite={!dim} emissive={tube.name===selected?'#384e43':'#000000'} emissiveIntensity={.28}/></mesh>
+ const segments=Math.max(16,Math.min(72,tube.points.length*6))
+ return <mesh raycast={visibleMeshRaycast} {...(onHover ? {onPointerMove:(e:ThreeEvent<PointerEvent>)=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onHover(tube.name)},onPointerOut:()=>onHover('')} : {})} onClick={e=>{if(planes?.some(p=>p.distanceToPoint(e.point)<0))return;e.stopPropagation();onSelect(tube.name)}}><tubeGeometry args={[curve,segments,tube.radius,16,false]}/><meshPhysicalMaterial color={tube.name===selected?'#57d9bd':tube.color} side={DoubleSide} clippingPlanes={planes??[]} roughness={.36} metalness={.02} clearcoat={.3} clearcoatRoughness={.4} transparent={dim} opacity={dim?.22:1} depthWrite={!dim} emissive={tube.name===selected?'#2a5a4e':'#000000'} emissiveIntensity={.32}/></mesh>
 }
-export const flowPoints:Point3[]=[[-.95,1.65,.66],[-.66,.54,.66],[-.58,.05,.7],[-.48,-.47,.72],[-.26,.87,.65],[-.45,1.18,.65],[-1.45,1.45,.65],[1.4,.85,.65],[.62,.57,.66],[.59,.05,.7],[.52,-.67,.72],[.25,.87,.65],[.28,1.45,.65]]
+export const flowPoints:Point3[]=[[-.76,1.52,.25],[-.56,.42,.38],[-.46,.04,.44],[-.36,-.52,.44],[-.18,.38,.46],[-.14,.92,.38],[-1.02,1.02,.25],[1.12,.62,.25],[.50,.46,.38],[.44,.05,.44],[.36,-.60,.44],[.14,.34,.42],[.24,1.34,.22]]
 const FLOW_PATHS:Tube[]=[
- T('Deoxygenated path',[[-.95,1.65,.55],[-.66,.54,.64],[-.58,.05,.69],[-.48,-.47,.71],[-.26,.87,.65],[-.45,1.18,.65],[-1.5,1.15,.65]],blue,.023),
- T('Oxygenated path',[[1.5,.8,.65],[.62,.57,.63],[.59,.05,.69],[.52,-.67,.71],[.25,.87,.65],[.28,1.45,.63],[1.15,1.5,.61]],red,.023)
+ T('Deoxygenated path',[[-.76,1.52,.20],[-.56,.42,.34],[-.46,.04,.40],[-.36,-.52,.40],[-.18,.38,.42],[-.14,.92,.34],[-1.02,1.02,.20]],blue,.022),
+ T('Oxygenated path',[[1.12,.62,.20],[.50,.46,.34],[.44,.05,.40],[.36,-.60,.40],[.14,.34,.38],[.24,1.34,.18],[.72,.92,.14]],red,.022)
 ]
 function Particles({tube,playing,speed}:{tube:Tube;playing:boolean;speed:number}){
  const ref=useRef<Mesh>(null),time=useRef(0),curve=useMemo(()=>new CatmullRomCurve3(tube.points.map(p=>new Vector3(...p))),[tube])

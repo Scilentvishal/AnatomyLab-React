@@ -49,7 +49,7 @@ export function AtlasLabPage({target,query,onSearch,onChoose,onAtlas,onTopic}:{
   }
 
   return <div className="lab-content atlas-lab-page">
-    <div className="lab-title-row"><div><h1>Body parts</h1><p>Choose a main body system to view it whole, then select any subpart to inspect it inside the main system or isolate it.</p></div></div>
+    <div className="lab-title-row compact-title"><div><h1>Body parts</h1></div></div>
     <div className="atlas-lab-grid">
       <section className="lab-card atlas-lab-search">
         <label className="lab-search"><Search size={17}/><input aria-label="Search body parts in Study Lab" placeholder="Search body parts" value={query} onChange={e=>{onSearch(e.target.value);setLimit(24)}}/></label>
@@ -113,18 +113,17 @@ export function AtlasLabPage({target,query,onSearch,onChoose,onAtlas,onTopic}:{
       </section>
       {target&&activeGroupId&&<section className="detail-panel">
         <div className="panel-heading">
-          <h2>{wholeSystemGroup?groupTitle(wholeSystemGroup):target.name}</h2>
-          <span className="atlas-chip">{wholeSystemGroup?'Full system':groupTitle(activeGroupId)}</span>
-        </div>
-        <div className="inside-entry">
-          <button className="outline-button" onClick={()=>onAtlas(target.part,wholeSystemGroup?undefined:target.selection)}><Box size={16}/> Locate in body</button>
-          {topic&&<button className="primary-button" onClick={()=>onTopic(topic)}><FlaskConical size={16}/> Open interactive lesson</button>}
+          <div><span className="atlas-chip">{wholeSystemGroup?'Full system':groupTitle(activeGroupId)}</span><h2>{wholeSystemGroup?groupTitle(wholeSystemGroup):target.name}</h2></div>
+          <div className="panel-header-actions">
+            <button className="outline-button compact-btn" onClick={()=>onAtlas(target.part,wholeSystemGroup?undefined:target.selection)}><Box size={15}/> Locate in body</button>
+            {topic&&<button className="primary-button compact-btn" onClick={()=>onTopic(topic)}><FlaskConical size={15}/> Interactive lesson</button>}
+          </div>
         </div>
         <AtlasStudyExplorer
           key={(wholeSystemGroup?'sys:'+wholeSystemGroup:'part:'+target.part.id+'/'+(target.selection??''))}
           part={target.part}
-          contextGroup={activeGroupId}
-          initialSelection={wholeSystemGroup?'':(target.selection??target.part.id)}
+          {...(wholeSystemGroup?{contextGroup:wholeSystemGroup}:{})}
+          initialSelection={wholeSystemGroup?'':(target.selection??'')}
         />
       </section>}
     </div>

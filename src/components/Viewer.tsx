@@ -4,7 +4,7 @@ import { Component, Suspense, type ReactNode, useEffect, useMemo, useRef, useSta
 import { RotateCcw, ZoomIn, ZoomOut, Maximize2 } from 'lucide-react'
 import type { RefObject } from 'react'
 import type { OrbitControls as OrbitControlsType } from 'three-stdlib'
-import { Vector3 } from 'three'
+import { Vector3, ACESFilmicToneMapping } from 'three'
 import { useExplorer } from '../core/store'
 import type { Point3 } from '../core/types'
 import { cameraDistance, type ModelFrame } from '../core/framing'
@@ -29,7 +29,7 @@ function FrameCamera({controls,frame,revision}:{controls:RefObject<OrbitControls
  },[center,extent,size.width,size.height,revision])
  useFrame((_,dt)=>{
   const control=controls.current,g=goal.current;if(!control||!g)return
-  const factor=1-Math.exp(-8*dt);control.target.lerp(g.target,factor);control.object.position.lerp(g.position,factor);control.update()
+  const factor=1-Math.exp(-8*Math.min(dt,.05));control.target.lerp(g.target,factor);control.object.position.lerp(g.position,factor);control.update()
   if(control.target.distanceTo(g.target)<.0001&&control.object.position.distanceTo(g.position)<.0002){control.target.copy(g.target);control.object.position.copy(g.position);control.update();goal.current=null}else invalidate()
  })
  return null
@@ -44,11 +44,11 @@ export function Viewer({children,camera,target,grid=false,className='',onReset,o
  const initialTarget=useMemo(()=>target,[target[0],target[1],target[2]])
  const [refresh,setRefresh]=useState(0)
  return <div ref={container} className={'viewer '+className} onPointerLeave={onHoverClear} onPointerCancel={onHoverClear}>
- <CanvasBoundary><Canvas onPointerLeave={onHoverClear} onPointerCancel={onHoverClear} onPointerDown={onHoverClear} onWheel={onHoverClear} frameloop="demand" dpr={quality==='efficient'?1:[1,1.5]} camera={initialCamera} gl={{antialias:quality==='detailed',alpha:true,localClippingEnabled:true,powerPreference:'low-power'}} fallback={<div className="canvas-message">WebGL is unavailable.</div>}>
- <ambientLight intensity={1.35}/><directionalLight position={[3,5,6]} intensity={2.5}/><directionalLight position={[-4,2,-3]} color="#90c7ff" intensity={1.4}/>
+ <CanvasBoundary><Canvas onPointerLeave={onHoverClear} onPointerCancel={onHoverClear} onPointerDown={onHoverClear} onWheel={onHoverClear} frameloop="demand" dpr={quality==='efficient'?1:[1,1.5]} camera={initialCamera} gl={{antialias:quality==='detailed',alpha:true,localClippingEnabled:true,powerPreference:'low-power',toneMapping:ACESFilmicToneMapping,toneMappingExposure:1.08}} fallback={<div className="canvas-message">WebGL is unavailable.</div>}>
+ <hemisphereLight args={['#eef7ff','#162836',.95]}/><directionalLight position={[4,6,7]} intensity={2.1} color="#fff7ee"/><directionalLight position={[-5,3,-4]} intensity={1.35} color="#8bc7ff"/><directionalLight position={[0,-4,4]} intensity={.45} color="#d6eef5"/>
  <Suspense fallback={null}>{children}</Suspense>
  {grid&&<Grid position={[0,-.004,0]} args={[4,4]} cellSize={.1} sectionSize={.5} sectionColor="#2c5066" cellColor="#213e53" fadeDistance={3} infiniteGrid/>}
- <OrbitControls ref={controls} onChange={()=>onHoverClear?.()} makeDefault target={initialTarget} enableDamping={quality==='detailed'} dampingFactor={.12} minDistance={.002} maxDistance={25}/>
+ <OrbitControls ref={controls} onChange={()=>onHoverClear?.()} makeDefault target={initialTarget} enableDamping dampingFactor={.08} minDistance={.002} maxDistance={25}/>
  {frame&&<FrameCamera controls={controls} frame={frame} revision={revision+refresh}/>}
  </Canvas></CanvasBoundary>
  {overlay}

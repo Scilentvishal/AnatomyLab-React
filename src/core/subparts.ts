@@ -18,9 +18,24 @@ export function subpartsFor(part:AtlasPart):Subpart[]{
  const segments=index[part.id]?.segments??[]
  return segments.length?segments.map(s=>({...s,meshId:part.id,system:part.system,tissue:part.tissue})):[whole(part)]
 }
+const supplementalMap:Record<string,string[]>={
+ skin:['Epidermis','Dermis','Subcutaneous tissue'],
+ spleen:['Splenic capsule','Red pulp','White pulp','Trabeculae'],
+ 'kidney-left':['Renal capsule','Renal cortex','Renal medulla','Renal pyramids','Renal columns','Renal papillae','Minor & major calyces','Renal pelvis','Nephron','Glomerulus','Glomerular (Bowman’s) capsule','Proximal convoluted tubule','Loop of Henle','Distal convoluted tubule','Collecting duct'],
+ 'kidney-right':['Renal capsule','Renal cortex','Renal medulla','Renal pyramids','Renal columns','Renal papillae','Minor & major calyces','Renal pelvis','Nephron','Glomerulus','Glomerular (Bowman’s) capsule','Proximal convoluted tubule','Loop of Henle','Distal convoluted tubule','Collecting duct'],
+ liver:['Right lobe','Left lobe','Caudate lobe','Quadrate lobe','Falciform ligament','Hepatic lobule','Portal triad','Hepatocytes','Hepatic sinusoids'],
+ pancreas:['Head of pancreas','Body of pancreas','Tail of pancreas','Main pancreatic duct','Pancreatic islets','Acinar cells'],
+ gallbladder:['Fundus of gallbladder','Body of gallbladder','Neck of gallbladder','Cystic duct'],
+ stomach:['Cardia','Fundus of stomach','Body of stomach','Pylorus','Gastric rugae','Pyloric sphincter'],
+ 'small-intestine':['Duodenum','Jejunum','Ileum','Intestinal villi'],
+ colon:['Cecum','Ascending colon','Transverse colon','Descending colon','Sigmoid colon'],
+ diaphragm:['Muscular dome','Central tendon','Caval opening','Esophageal hiatus','Aortic hiatus'],
+ trachea:['Hyaline cartilage rings','Trachealis muscle','Carina','Respiratory epithelium'],
+ 'urinary-bladder':['Detrusor muscle','Trigone','Internal urethral sphincter'],
+}
 export function sourceReferenceNames(part:AtlasPart){
  const source=index[part.id]?.reference??[]
- const supplemental=part.id==='skin'?['Epidermis','Dermis','Subcutaneous tissue']:part.id==='spleen'?['Splenic capsule','Red pulp','White pulp']:part.tissue==='artery'||part.tissue==='vein'?['Tunica intima','Tunica media','Tunica externa']:/^(femur|tibia|fibula|humerus|radius|ulna)-(left|right)$/.test(part.id)?['Compact bone','Spongy bone','Medullary cavity']:part.tissue==='muscle'?['Skeletal muscle fibers','Tendon']:part.id.startsWith('eye-')?['Retina','Optic nerve']:[]
+ const supplemental=supplementalMap[part.id]??(part.tissue==='artery'||part.tissue==='vein'?['Tunica intima','Tunica media','Tunica externa']:/^(femur|tibia|fibula|humerus|radius|ulna)-(left|right)$/.test(part.id)?['Compact bone','Spongy bone','Medullary cavity']:part.tissue==='muscle'?['Skeletal muscle fibers','Tendon']:part.id.startsWith('eye-')?['Retina','Optic nerve']:[])
  return [...new Set([...source,...supplemental])].filter(name=>/[a-z]/i.test(name))
 }
 export function anatomyDetail(part:AtlasPart,airways=false,lessonContext=false):Subpart[]{

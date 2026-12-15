@@ -12,7 +12,7 @@ import { moduleMeta, type ModuleId } from '../modules/syllabus/lessons'
 import { useExplorer } from '../core/store'
 import type { Layer } from '../core/types'
 const roots:Record<Layer,string>={skin:'integumentary',skeleton:'skeletal',circulation:'cardiovascular',respiratory:'respiratory',nervous:'nervous',other:'other',muscular:'muscular'}
-const groupLayer:Record<GroupId,Layer>={skin:'skin',joints:'skeleton',muscular:'muscular',cardiovascular:'circulation',blood:'circulation',respiratory:'respiratory',nervous:'nervous',senses:'other',lymph:'other',glands:'other',digestive:'other',urinary:'other',reproductive:'other'}
+const groupLayer:Record<GroupId,Layer>={skin:'skin',joints:'skeleton',muscular:'muscular',cardiovascular:'circulation',vessels:'circulation',blood:'circulation',respiratory:'respiratory',brain:'nervous',nervous:'nervous',senses:'other',lymph:'other',glands:'other',digestive:'other',urinary:'other',reproductive:'other'}
 function anatomyColor(kind:Layer,name:string){
  return kind==='skeleton'?'#e4d5ba':kind==='skin'?'#a5b9c4':kind==='nervous'?'#e3b65d':kind==='respiratory'?'#bb8c9c':kind==='muscular'?'#ac625c':kind==='other'?'#a2b98a':name.includes('vein')||name.includes('vena')||name.includes('pulmonary-arter')?'#427cbf':name.includes('heart')?'#ac454d':'#d65355'
 }
@@ -32,7 +32,7 @@ function AtlasLayer({kind,group,selectedId,teachingNames}:AtlasLayerProps){
  if(!(node instanceof Mesh))return
  node.raycast=visibleMeshRaycast
  const color=teachingNames&&node.material instanceof MeshStandardMaterial?node.material.color:new Color(anatomyColor(kind,node.name.toLowerCase()))
- node.material=new MeshStandardMaterial({color,roughness:.64,metalness:.04,emissive:'#3a594f'})
+ node.material=new MeshStandardMaterial({color,roughness:.5,metalness:.04,emissive:'#3a594f'})
  })
  return object
  },[scene,kind,!!teachingNames])
