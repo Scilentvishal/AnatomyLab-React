@@ -1,0 +1,174 @@
+{
+  "version": "1.0.0",
+  "auditDate": "2026-12-15",
+  "shippedAssets": [
+    {
+      "id": "cardiovascular",
+      "file": "public/models/cardiovascular.glb",
+      "sizeKB": 514.7,
+      "source": "Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0",
+      "meshCount": 29,
+      "segmentedGroups": 3,
+      "classification": "Requires material improvements & additional internal structures (Pilot)",
+      "verificationStatus": "Upstream Z-Anatomy verified; tissue PBR & mode upgrade in progress"
+    },
+    {
+      "id": "skeletal",
+      "file": "public/models/skeletal.glb",
+      "sizeKB": 972.3,
+      "source": "Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0",
+      "meshCount": 41,
+      "segmentedGroups": 29,
+      "classification": "Acceptable / Requires material improvements",
+      "verificationStatus": "Upstream Z-Anatomy verified"
+    },
+    {
+      "id": "muscular",
+      "file": "public/models/muscular.glb",
+      "sizeKB": 1697.0,
+      "source": "Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0",
+      "meshCount": 133,
+      "segmentedGroups": 51,
+      "classification": "Requires material improvements",
+      "verificationStatus": "Upstream Z-Anatomy verified"
+    },
+    {
+      "id": "nervous",
+      "file": "public/models/nervous.glb",
+      "sizeKB": 678.3,
+      "source": "Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0",
+      "meshCount": 17,
+      "segmentedGroups": 3,
+      "classification": "Requires additional anatomical structures",
+      "verificationStatus": "Upstream Z-Anatomy verified; cerebrum lobes unsegmented"
+    },
+    {
+      "id": "respiratory",
+      "file": "public/models/respiratory.glb",
+      "sizeKB": 229.5,
+      "source": "Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0",
+      "meshCount": 6,
+      "segmentedGroups": 3,
+      "classification": "Requires material & internal structure improvements",
+      "verificationStatus": "Upstream Z-Anatomy verified; pleura excluded upstream"
+    },
+    {
+      "id": "integumentary",
+      "file": "public/models/integumentary.glb",
+      "sizeKB": 250.7,
+      "source": "Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0",
+      "meshCount": 1,
+      "segmentedGroups": 0,
+      "classification": "Requires replacement for cross-section",
+      "verificationStatus": "External shell only"
+    },
+    {
+      "id": "other",
+      "file": "public/models/other.glb",
+      "sizeKB": 132.5,
+      "source": "Z-Anatomy / BodyParts3D",
+      "license": "CC BY-SA 4.0",
+      "meshCount": 9,
+      "segmentedGroups": 4,
+      "classification": "Requires additional internal structures",
+      "verificationStatus": "Upstream Z-Anatomy verified"
+    },
+    {
+      "id": "hra-kidney",
+      "file": "public/models/hra/kidney.glb",
+      "sizeKB": 1501,
+      "source": "NIH Human Reference Atlas (HuBMAP / Visible Human Male v1.3)",
+      "license": "CC BY 4.0",
+      "meshCount": 22,
+      "segmentedGroups": 6,
+      "classification": "Medical-grade (Accepted)",
+      "verificationStatus": "Official HuBMAP HRA 3D Reference Organ verified"
+    },
+    {
+      "id": "hra-heart",
+      "file": "public/models/hra/heart.glb",
+      "sizeKB": 3976,
+      "source": "NIH Human Reference Atlas (HuBMAP / Visible Human Male v1.3)",
+      "license": "CC BY 4.0",
+      "meshCount": 14,
+      "segmentedGroups": 10,
+      "classification": "Medical-grade (Accepted)",
+      "verificationStatus": "Official HuBMAP HRA 3D Reference Organ verified"
+    },
+    {
+      "id": "hra-liver",
+      "file": "public/models/hra/liver.glb",
+      "sizeKB": 1110,
+      "source": "NIH Human Reference Atlas (HuBMAP / Visible Human Male v1.2)",
+      "license": "CC BY 4.0",
+      "meshCount": 26,
+      "segmentedGroups": 9,
+      "classification": "Medical-grade (Accepted)",
+      "verificationStatus": "Official HuBMAP HRA 3D Reference Organ verified"
+    },
+    {
+      "id": "hra-pancreas",
+      "file": "public/models/hra/pancreas.glb",
+      "sizeKB": 2061,
+      "source": "NIH Human Reference Atlas (HuBMAP / Visible Human Male v1.3)",
+      "license": "CC BY 4.0",
+      "meshCount": 5,
+      "segmentedGroups": 5,
+      "classification": "Medical-grade (Accepted)",
+      "verificationStatus": "Official HuBMAP HRA 3D Reference Organ verified"
+    },
+    {
+      "id": "hra-bladder",
+      "file": "public/models/hra/bladder.glb",
+      "sizeKB": 194,
+      "source": "NIH Human Reference Atlas (HuBMAP / Visible Human Male v1.2)",
+      "license": "CC BY 4.0",
+      "meshCount": 6,
+      "segmentedGroups": 4,
+      "classification": "Medical-grade (Accepted)",
+      "verificationStatus": "Official HuBMAP HRA 3D Reference Organ verified"
+    },
+    {
+      "id": "hra-spleen",
+      "file": "public/models/hra/spleen.glb",
+      "sizeKB": 528,
+      "source": "NIH Human Reference Atlas (HuBMAP / Visible Human Male v1.3)",
+      "license": "CC BY 4.0",
+      "meshCount": 5,
+      "segmentedGroups": 5,
+      "classification": "Medical-grade (Accepted)",
+      "verificationStatus": "Official HuBMAP HRA 3D Reference Organ verified"
+    },
+    {
+      "id": "teaching-organs",
+      "file": "public/models/teaching-organs.glb",
+      "sizeKB": 1055.2,
+      "source": "Procedural AHI / Z-Anatomy derived",
+      "license": "CC BY-SA 4.0",
+      "meshCount": 38,
+      "segmentedGroups": 0,
+      "classification": "Requires geometry improvements & scientific verification",
+      "verificationStatus": "Simplified teaching shells; CC BY-NC ear & kidney excluded"
+    }
+  ],
+  "missingNeetAssets": [
+    { "id": "plant-cell", "unit": "Unit 3", "status": "missing", "recommendedSource": "NIH 3D / Blender authored (CC BY)" },
+    { "id": "animal-cell", "unit": "Unit 3", "status": "missing", "recommendedSource": "NIH 3D / Blender authored (CC BY)" },
+    { "id": "prokaryotic-cell", "unit": "Unit 3", "status": "missing", "recommendedSource": "NIH 3D / Blender authored (CC BY)" },
+    { "id": "mitochondrion-ultrastructure", "unit": "Unit 3 / Unit 4", "status": "missing", "recommendedSource": "NIH 3D / Blender authored (CC BY)" },
+    { "id": "chloroplast-ultrastructure", "unit": "Unit 3 / Unit 4", "status": "missing", "recommendedSource": "NIH 3D / Blender authored (CC BY)" },
+    { "id": "dna-double-helix", "unit": "Unit 7", "status": "missing", "recommendedSource": "PDB / NIH 3D molecular export (CC0 / Public Domain)" },
+    { "id": "flower-anther-ovule", "unit": "Unit 2 / Unit 6", "status": "missing", "recommendedSource": "Blender authored botanical mesh (CC BY)" },
+    { "id": "dicot-monocot-ts", "unit": "Unit 2", "status": "missing", "recommendedSource": "Blender authored botanical TS + 2D NCERT diagrams" },
+    { "id": "pbr322-plasmid", "unit": "Unit 9", "status": "missing", "recommendedSource": "Interactive 2D/3D vector diagram" },
+    { "id": "antibody-igg", "unit": "Unit 8", "status": "missing", "recommendedSource": "PDB / NIH 3D molecular export (CC0 / Public Domain)" },
+    { "id": "kidney-hi-res-internal", "unit": "Unit 5", "status": "completed", "recommendedSource": "NIH HuBMAP Human Reference Atlas kidney-male-left v1.3 (CC BY 4.0)" },
+    { "id": "inner-ear-hi-res", "unit": "Unit 5", "status": "missing", "recommendedSource": "NIH 3D / Open Anatomy CC BY dataset (replacing excluded CC BY-NC-SA)" }
+  ]
+}

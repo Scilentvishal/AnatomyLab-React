@@ -86,6 +86,10 @@ bounding box (position and size) of the corresponding Z-Anatomy kidney was used 
 no upstream kidney geometry was used. They are distributed here under the same CC BY-SA 4.0
 license as the rest of the folder.
 
+## NIH Human Reference Atlas (HRA) models (`hra/*.glb`)
+
+The files in `public/models/hra/` (`kidney.glb`, `heart.glb`, `liver.glb`, `pancreas.glb`, `bladder.glb`, `spleen.glb`) are official 3D Reference Organs from the **HuBMAP Human Reference Atlas** (https://humanatlas.io/3d-reference-library), created by Kristen Browne et al. from the NLM Visible Human Project and redistributed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+
 ## Notice
 
 This is a single reference model (adult male source, made neutral as described above), used as

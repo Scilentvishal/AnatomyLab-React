@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { Minus, Plus, RotateCcw, Maximize2 } from 'lucide-react'
-import { useExplorer } from '../core/store'
+import { resolveQuality, useExplorer } from '../core/store'
 import { pointInScreenTriangle,pickBodyPart,type BodyHit } from '../core/picking'
 import { chamberShell, ventricleShell, valveLeafletRing, beanShell, lungLobeShell, stomachShell } from '../core/geometry'
 import { axisIndex,clipTriangle,sectionCoordinate,type Section } from '../core/section'
@@ -70,32 +70,32 @@ export function SoftwareViewer({assets,shapes,tubes,flow,frame,selectedName,dimO
  const cameraFrame=useRef<ModelFrame|undefined>(undefined)
  const lastDraw=useRef(0)
  const reducedMotion=useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[])
- const quality=useExplorer(s=>s.quality)
+ const quality=useExplorer(s=>s.quality),tier=resolveQuality(quality)
  const assetKey=JSON.stringify(assets??[])
- useEffect(()=>{if(!assets?.length){setLoaded([]);return}let active=true;setError(false);Promise.all(assets.map(a=>{const budget=Math.floor((quality==="efficient"?(isBody?12000:14000):(isBody?32000:42000))/assets.length),key=JSON.stringify([a,budget]);let item=TRIANGLE_CACHE.get(key);if(!item){item=loadModel(a.file).then(s=>collect(s,a,budget));if(TRIANGLE_CACHE.size>=20)TRIANGLE_CACHE.delete(TRIANGLE_CACHE.keys().next().value!);TRIANGLE_CACHE.set(key,item)}return item})).then(r=>{if(active)setLoaded(r.flat())}).catch(e=>{console.error('Software 3D asset load',e);if(active)setError(true)});return()=>{active=false}},[assetKey,quality,isBody])
+ useEffect(()=>{if(!assets?.length){setLoaded([]);return}let active=true;setError(false);Promise.all(assets.map(a=>{const budget=Math.floor((tier==='low'?(isBody?10000:12000):tier==='medium'?(isBody?18000:22000):(isBody?32000:42000))/assets.length),key=JSON.stringify([a,budget]);let item=TRIANGLE_CACHE.get(key);if(!item){item=loadModel(a.file).then(s=>collect(s,a,budget));if(TRIANGLE_CACHE.size>=20)TRIANGLE_CACHE.delete(TRIANGLE_CACHE.keys().next().value!);TRIANGLE_CACHE.set(key,item)}return item})).then(r=>{if(active)setLoaded(r.flat())}).catch(e=>{console.error('Software 3D asset load',e);if(active)setError(true)});return()=>{active=false}},[assetKey,tier,isBody])
  const frameKey=JSON.stringify(frame??null)
  useEffect(()=>{
   view.current={angle:0,pitch:0,zoom:1}
   if(reducedMotion||!frame||!cameraFrame.current)cameraFrame.current=frame
   requestDraw.current()
  },[frameKey,resetKey,reducedMotion])
- const shapeCache=useMemo(()=>new WeakMap<SoftwareShape,Triangle[]>(),[quality])
- const tubeCache=useMemo(()=>new WeakMap<SoftwareTube,Triangle[]>(),[quality])
+ const shapeCache=useMemo(()=>new WeakMap<SoftwareShape,Triangle[]>(),[tier])
+ const tubeCache=useMemo(()=>new WeakMap<SoftwareTube,Triangle[]>(),[tier])
  const triangles=useMemo(()=>{
   if(shapes===undefined&&tubes===undefined)return loaded
   return [
    ...(shapes??[]).flatMap(shape=>{
     let result=shapeCache.get(shape)
-    if(!result){result=shapeTriangles(shape,quality==='detailed');shapeCache.set(shape,result)}
+    if(!result){result=shapeTriangles(shape,tier==='high');shapeCache.set(shape,result)}
     return result
    }),
    ...(tubes??[]).flatMap(tube=>{
     let result=tubeCache.get(tube)
-    if(!result){result=tubeTriangles(tube,quality==='detailed');tubeCache.set(tube,result)}
+    if(!result){result=tubeTriangles(tube,tier==='high');tubeCache.set(tube,result)}
     return result
    }),
   ]
- },[shapes,tubes,loaded,quality,shapeCache,tubeCache])
+ },[shapes,tubes,loaded,tier,shapeCache,tubeCache])
  const bounds=useMemo(()=>{const b=new Box3();const v=new Vector3();if(!frame||section&&!sectionFrame)for(const t of triangles)for(const p of t.points)b.expandByPoint(v.set(...p));return b},[triangles,frameKey,sectionFrame,section])
  const sectionKey=JSON.stringify(section??null)
  const hiddenKey=JSON.stringify(hiddenNames),sectionFrameKey=JSON.stringify(sectionFrame??null)
@@ -184,12 +184,12 @@ export function SoftwareViewer({assets,shapes,tubes,flow,frame,selectedName,dimO
  }
  const reset=()=>{view.current={angle:0,pitch:0,zoom:1};requestDraw.current();onReset?.()}
  const locate=(x:number,y:number)=>{const r=canvas.current?.getBoundingClientRect();if(!r)return;const px=x-r.left,py=y-r.top;if(px<0||py<0||px>=r.width||py>=r.height)return "";const matching=function*():IterableIterator<BodyHit>{const seen=new Set<string>();for(let i=hits.current.length-1;i>=0;i--){const t=hits.current[i];if(t&&t.alpha>.09&&!seen.has(t.name)&&pointInScreenTriangle(px,py,t.points)){seen.add(t.name);yield {name:t.name,opacity:t.alpha}}}};return isBody?pickBodyPart(matching())?.id??"":matching().next().value?.name??""}
- return <div className="software-view" ref={container}><canvas ref={canvas} aria-label="Interactive software-rendered 3D anatomy" onPointerDown={e=>{onHover?.("");e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,angle:view.current.angle,pitch:view.current.pitch,isMoving:false}}} onPointerMove={e=>{const d=drag.current;if(!d){if(onHover)onHover(locate(e.clientX,e.clientY)??"");return}const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>5)d.isMoving=true;if(d.isMoving){view.current.angle=d.angle+dx*.011;view.current.pitch=Math.max(-1.4,Math.min(1.4,d.pitch+dy*.01));requestDraw.current()}}} onPointerUp={e=>{if(drag.current&&!drag.current.isMoving){const name=locate(e.clientX,e.clientY);if(name)onSelect?.(name)}drag.current=null}} onPointerLeave={()=>onHover?.("")} onPointerCancel={()=>{drag.current=null;onHover?.("")}} onLostPointerCapture={()=>{drag.current=null;onHover?.("")}} onWheel={e=>{onHover?.("");changeZoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode===1?16:1)))*.002))}}/>
+ return <div className="software-view" ref={container}><canvas ref={canvas} aria-label="Interactive software-rendered 3D anatomy" onPointerDown={e=>{onHover?.("");e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,angle:view.current.angle,pitch:view.current.pitch,isMoving:false}}} onPointerMove={e=>{const d=drag.current;if(!d){if(onHover)onHover(locate(e.clientX,e.clientY)??"");return}const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>5)d.isMoving=true;if(d.isMoving){view.current.angle=d.angle+dx*.011;view.current.pitch=Math.max(-1.4,Math.min(1.4,d.pitch+dy*.01));requestDraw.current()}}} onPointerUp={()=>{drag.current=null}} onDoubleClick={e=>{const name=locate(e.clientX,e.clientY);if(name)onSelect?.(name)}} onPointerLeave={()=>onHover?.("")} onPointerCancel={()=>{drag.current=null;onHover?.("")}} onLostPointerCapture={()=>{drag.current=null;onHover?.("")}} onWheel={e=>{onHover?.("");changeZoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode===1?16:1)))*.002))}}/>
  {flow&&overlay.flow.length>0&&<FlowOverlay points={overlay.flow} width={overlay.width} height={overlay.height}/>}
  
  {!triangles.length&&<div className="canvas-message">{error?'3D asset unavailable.':'Loading 3D anatomy…'}</div>}
  <div className="software-tag">Software 3D preview</div>{label&&<div className="software-selection">{label}</div>}
- <div className="viewer-controls"><button aria-label="Zoom in" onClick={()=>changeZoom(1.2)}><Plus size={18}/></button><button aria-label="Zoom out" onClick={()=>changeZoom(1/1.2)}><Minus size={18}/></button><button aria-label="Reset camera" onClick={reset}><RotateCcw size={18}/></button><button aria-label="Fullscreen" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void container.current?.requestFullscreen().catch(console.error)}}><Maximize2 size={17}/></button></div>{isBody&&<div className="body-hint">Drag to rotate · Click anatomy</div>}</div>
+ <div className="viewer-controls"><button aria-label="Zoom in" onClick={()=>changeZoom(1.2)}><Plus size={18}/></button><button aria-label="Zoom out" onClick={()=>changeZoom(1/1.2)}><Minus size={18}/></button><button aria-label="Reset camera" onClick={reset}><RotateCcw size={18}/></button><button aria-label="Fullscreen" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void container.current?.requestFullscreen().catch(console.error)}}><Maximize2 size={17}/></button></div>{isBody&&<div className="body-hint">Drag to rotate · Double-click anatomy</div>}</div>
 }
 function geometryTriangles(geo:BufferGeometry,name:string,color:string,matrix:Matrix4):Triangle[]{
  const arr=geo.getAttribute('position'),idx=geo.index,count=idx?idx.count:arr.count,output:Triangle[]=[]
